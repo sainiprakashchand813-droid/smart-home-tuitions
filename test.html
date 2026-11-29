@@ -250,10 +250,10 @@ const specialPaper=$('studentBoard').value==='RBSE'&&mode==='weekly'&&sub==='ग
 let pool=specialPaper?rbseWeeklyPapers[c].map(q=>[q.q,[],0,q.sol]):(mode==='chapter'?(banks[c+'|'+sub]||extraBanks[c]||[]).slice():getPool(c));
 const selectedBoard=$('studentBoard').value.trim();
 const selectedSubject=String(sub||'').trim();
-const sciencePaperPicker=selectedBoard==='RBSE'&&(c==='9'||c==='10')&&mode==='weekly'&&(selectedSubject==='विज्ञान'||selectedSubject.toLowerCase()==='science');
+const sciencePaperPicker=selectedBoard==='RBSE'&&(c==='9'||c==='10')&&mode==='weekly'&&(selectedSubject==='विज्ञान'||selectedSubject.toLowerCase()==='science');\nconst realNumbersPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'&&selectedSubject==='गणित';
 const socialSciencePaperPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'&&selectedSubject==='सामाजिक विज्ञान';
 // विज्ञान का अलग full-length पेपर question-bank pool में नहीं है; उसे pool-empty जाँच से बाहर रखें।
-if(pool.length<1&&!sciencePaperPicker&&!socialSciencePaperPicker){alert('इस कक्षा/विषय का पेपर अभी उपलब्ध नहीं है। कक्षा 10, RBSE और Weekly Test चुनकर विज्ञान विषय चुनें।');return;}
+if(pool.length<1&&!sciencePaperPicker&&!socialSciencePaperPicker&&!realNumbersPicker){alert('इस कक्षा/विषय का पेपर अभी उपलब्ध नहीं है। कक्षा 10, RBSE और Weekly Test चुनकर विज्ञान विषय चुनें।');return;}
 const target=Math.min(20,pool.length);
 $('start').disabled=true;$('start').textContent='टेस्ट शुरू हो रहा है…';
 $('registrationStatus').textContent='';
@@ -274,6 +274,12 @@ localStorage.setItem('sht_weekly_student',JSON.stringify(weeklyProfile));
 }finally{
  $('start').disabled=false;
  $('start').textContent='रजिस्ट्रेशन करें और पेपर देखें →';
+}
+if(realNumbersPicker){
+ $('setup').classList.add('hidden');
+ $('paperPickerInfo').textContent=activeStudent+' जी, कक्षा 10 गणित के लिए नया Lesson 1 – Real Numbers उपलब्ध है।';
+ $('paperChoices').innerHTML='<article class="border-2 border-indigo-200 bg-indigo-50 rounded-xl p-5 md:col-span-2"><p class="text-xs font-extrabold text-indigo-700">CLASS 10 MATHEMATICS · CHAPTER 1</p><h3 class="text-2xl font-extrabold mt-2">Lesson 1 – Real Numbers (वास्तविक संख्याएँ)</h3><p class="text-sm text-slate-700 mt-2">पूरा पाठ, solved examples, Exercise 1.1 और 1.2 पर आधारित अभ्यास, 6 Topic-wise Tests और 20 मिनट का Weekly Test।</p><div class="flex flex-wrap gap-3 mt-4"><a class="inline-block rounded-lg bg-indigo-700 text-white px-4 py-3 font-bold" href="class10-real-numbers.html">Lesson 1 और Topic Tests खोलें →</a><a class="inline-block rounded-lg border border-indigo-300 bg-white text-indigo-800 px-4 py-3 font-bold" href="class10-real-numbers.html#weekly">Weekly Test खोलें →</a></div></article>';
+ $('paperPicker').classList.remove('hidden');$('paperPicker').scrollIntoView({behavior:'smooth',block:'start'});return;
 }
 if(socialSciencePaperPicker){
  $('setup').classList.add('hidden');

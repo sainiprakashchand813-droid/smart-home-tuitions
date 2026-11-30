@@ -250,7 +250,8 @@ const specialPaper=$('studentBoard').value==='RBSE'&&mode==='weekly'&&sub==='ग
 let pool=specialPaper?rbseWeeklyPapers[c].map(q=>[q.q,[],0,q.sol]):(mode==='chapter'?(banks[c+'|'+sub]||extraBanks[c]||[]).slice():getPool(c));
 const selectedBoard=$('studentBoard').value.trim();
 const selectedSubject=String(sub||'').trim();
-const sciencePaperPicker=selectedBoard==='RBSE'&&(c==='9'||c==='10')&&mode==='weekly'&&(selectedSubject==='विज्ञान'||selectedSubject.toLowerCase()==='science');\nconst realNumbersPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'&&selectedSubject==='गणित';
+const sciencePaperPicker=selectedBoard==='RBSE'&&(c==='9'||c==='10')&&mode==='weekly'&&(selectedSubject==='विज्ञान'||selectedSubject.toLowerCase()==='science');
+const realNumbersPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'&&selectedSubject==='गणित';
 const socialSciencePaperPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'&&selectedSubject==='सामाजिक विज्ञान';
 // विज्ञान का अलग full-length पेपर question-bank pool में नहीं है; उसे pool-empty जाँच से बाहर रखें।
 if(pool.length<1&&!sciencePaperPicker&&!socialSciencePaperPicker&&!realNumbersPicker){alert('इस कक्षा/विषय का पेपर अभी उपलब्ध नहीं है। कक्षा 10, RBSE और Weekly Test चुनकर विज्ञान विषय चुनें।');return;}

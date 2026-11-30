@@ -273,8 +273,24 @@ if(db){
 }
 if(realNumbersPicker){
  $('setup').classList.add('hidden');
- $('paperPickerInfo').textContent=activeStudent+' जी, कक्षा 10 गणित के लिए नया Lesson 1 – Real Numbers उपलब्ध है।';
- $('paperChoices').innerHTML='<article class="border-2 border-indigo-200 bg-indigo-50 rounded-xl p-5 md:col-span-2"><p class="text-xs font-extrabold text-indigo-700">CLASS 10 MATHEMATICS · CHAPTER 1</p><h3 class="text-2xl font-extrabold mt-2">Lesson 1 – Real Numbers (वास्तविक संख्याएँ)</h3><p class="text-sm text-slate-700 mt-2">पूरा पाठ, solved examples, Exercise 1.1 और 1.2 पर आधारित अभ्यास, 6 Topic-wise Tests और 20 मिनट का Weekly Test।</p><div class="flex flex-wrap gap-3 mt-4"><a class="inline-block rounded-lg bg-indigo-700 text-white px-4 py-3 font-bold" href="class10-real-numbers.html">Lesson 1 और Topic Tests खोलें →</a><a class="inline-block rounded-lg border border-indigo-300 bg-white text-indigo-800 px-4 py-3 font-bold" href="class10-real-numbers.html#weekly">Weekly Test खोलें →</a></div></article>';
+ $('paperPickerInfo').textContent=activeStudent+' जी, कक्षा 10 NCERT गणित का Lesson चुनें। हर Lesson का अलग अभ्यास टेस्ट और Rank उपलब्ध है।';
+ const mathsLessons=[
+ {id:1,hi:'वास्तविक संख्याएँ',en:'Real Numbers'},
+ {id:2,hi:'बहुपद',en:'Polynomials'},
+ {id:3,hi:'दो चरों वाले रैखिक समीकरण युग्म',en:'Pair of Linear Equations in Two Variables'},
+ {id:4,hi:'द्विघात समीकरण',en:'Quadratic Equations'},
+ {id:5,hi:'समांतर श्रेढ़ियाँ',en:'Arithmetic Progressions'},
+ {id:6,hi:'त्रिभुज',en:'Triangles'},
+ {id:7,hi:'निर्देशांक ज्यामिति',en:'Coordinate Geometry'},
+ {id:8,hi:'त्रिकोणमिति का परिचय',en:'Introduction to Trigonometry'},
+ {id:9,hi:'त्रिकोणमिति के कुछ अनुप्रयोग',en:'Some Applications of Trigonometry'},
+ {id:10,hi:'वृत्त',en:'Circles'},
+ {id:11,hi:'वृत्तों से संबंधित क्षेत्रफल',en:'Areas Related to Circles'},
+ {id:12,hi:'पृष्ठीय क्षेत्रफल और आयतन',en:'Surface Areas and Volumes'},
+ {id:13,hi:'सांख्यिकी',en:'Statistics'},
+ {id:14,hi:'प्रायिकता',en:'Probability'}
+ ];
+ $('paperChoices').innerHTML='<div class="md:col-span-3 grid sm:grid-cols-2 gap-3">'+mathsLessons.map(p=>'<article class="border rounded-xl p-4 hover:border-indigo-400"><p class="text-xs font-extrabold text-indigo-700">NCERT LESSON '+p.id+'</p><h3 class="font-extrabold mt-2">'+p.hi+'</h3><p class="text-xs text-slate-500 mt-1">'+p.en+'</p><a class="inline-block mt-3 rounded-lg bg-indigo-700 text-white px-4 py-2 font-bold" href="class10-maths-chapter-tests.html?chapter='+p.id+'&student='+encodeURIComponent(activeStudent)+'">इस Lesson का Test दें →</a></article>').join('')+'</div>';
  $('paperPicker').classList.remove('hidden');$('paperPicker').scrollIntoView({behavior:'smooth',block:'start'});return;
 }
 if(socialSciencePaperPicker){

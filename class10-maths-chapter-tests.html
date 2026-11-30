@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10 Maths Chapter-wise Weekly Test & Rank | Smart Home Tuitions</title>
+<meta name="description" content="NCERT Class 10 Mathematics chapter-wise practice tests and weekly rank at Smart Home Tuitions Jaipur.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,Arial,sans-serif}.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}.opt:has(input:checked){background:#eef2ff;border-color:#4f46e5}.right{background:#dcfce7;border-color:#16a34a}.wrong{background:#fee2e2;border-color:#dc2626}</style></head>
+<body class="bg-slate-50 text-slate-800">
+<header class="bg-indigo-950 text-white p-4"><div class="max-w-4xl mx-auto flex justify-between gap-3"><a href="./" class="font-bold">🎓 Smart Home Tuitions</a><a href="test.html" class="underline text-sm">Weekly Live Test & Rank</a></div></header>
+<main class="max-w-4xl mx-auto p-4 py-7">
+<section class="bg-indigo-950 text-white rounded-2xl p-5 md:p-7"><p class="text-indigo-200 text-xs font-bold">NCERT · CLASS 10 · MATHEMATICS</p><h1 class="text-2xl md:text-3xl font-extrabold mt-2">Lesson-wise Weekly Test & Rank</h1><p class="text-indigo-100 mt-2">अध्याय चुनें, 5 प्रश्नों का अभ्यास टेस्ट दें और अपना स्कोर देखें।</p><p class="mt-4 text-sm">विद्यार्थी: <b id="studentLabel">विद्यार्थी</b></p></section>
+<section class="bg-white border rounded-2xl p-4 mt-5"><label class="font-bold" for="chapterSelect">Lesson / अध्याय चुनें</label><select id="chapterSelect" class="mt-2 w-full border rounded-xl p-3 bg-white"></select><div id="chapterTitle" class="mt-4"></div></section>
+<section id="quizBox" class="bg-white border rounded-2xl p-4 md:p-6 mt-5"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-extrabold text-xl">📝 Chapter Practice Test</h2><span class="text-sm text-slate-500">5 प्रश्न · 5 अंक</span></div><form id="quizForm" class="mt-4"></form><div id="result" class="mt-4"></div></section>
+<section class="bg-white border rounded-2xl p-4 mt-5"><h2 class="font-extrabold text-lg">🏆 इस सप्ताह की Rank</h2><p class="text-xs text-slate-500 mt-1">ऑनलाइन रैंकिंग उपलब्ध न होने पर आपका रिकॉर्ड इसी डिवाइस पर सुरक्षित रहेगा।</p><div id="rankStatus" class="text-xs text-slate-500 mt-2">रैंक लोड हो रही है…</div><div id="rankList" class="mt-2 text-sm"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://xjrafailggycxyxakqbm.supabase.co",SUPABASE_KEY="sb_publishable_tCFBcs_pRssMD0or0VFa4g_oN9695QN";
+const db=window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const chapters=[
+{id:1,t:"वास्तविक संख्याएँ",en:"Real Numbers",note:"यूक्लिड विभाजन एल्गोरिथ्म, अंकगणित की आधारभूत प्रमेय, अभाज्य गुणनखंडन तथा अपरिमेयता के प्रमाण।",q:[
+["135 और 225 का HCF क्या है?",["15","25","45","75"],2,"यूक्लिड एल्गोरिथ्म से HCF = 45।"],
+["72 का अभाज्य गुणनखंडन है:",["2³ × 3²","2² × 3³","2 × 3²","2³ × 3"],0,"72 = 8 × 9 = 2³ × 3²।"],
+["यदि दो धनात्मक पूर्णांकों का HCF 6 और LCM 72 है तथा एक संख्या 18 है, दूसरी संख्या है:",["12","18","24","36"],2,"पहली × दूसरी = HCF × LCM; दूसरी = 6×72/18 = 24।"],
+["इनमें से अपरिमेय संख्या कौन-सी है?",["√4","0.25","√7","−3"],2,"7 पूर्ण वर्ग नहीं है, इसलिए √7 अपरिमेय है।"],
+["यदि p एक अभाज्य संख्या है और p, a² को विभाजित करता है, तो:",["p, a को विभाजित करता है","p, a को कभी विभाजित नहीं करता","a=1","p=a²"],0,"अंकगणित की आधारभूत प्रमेय के अनुसार p|a² से p|a।"]]},
+{id:2,t:"बहुपद",en:"Polynomials",note:"बहुपद के शून्यक, आलेख और गुणांकों तथा शून्यकों के बीच संबंध। द्विघात बहुपद ax²+bx+c के लिए शून्यकों का योग −b/a और गुणनफल c/a है।",q:[
+["बहुपद x²−5x+6 के शून्यक हैं:",["1, 6","2, 3","−2, −3","1, 5"],1,"x²−5x+6=(x−2)(x−3)।"],
+["ax²+bx+c के शून्यकों का योग है:",["b/a","−b/a","c/a","−c/a"],1,"द्विघात बहुपद के शून्यकों का योग −b/a होता है।"],
+["यदि α और β, x²−7x+10 के शून्यक हैं, तो αβ =",["7","−7","10","−10"],2,"शून्यकों का गुणनफल c/a=10।"],
+["बहुपद 5x³−2x+7 की घात है:",["1","2","3","5"],2,"चर की सबसे बड़ी घात 3 है।"],
+["यदि किसी द्विघात बहुपद के शून्यक 2 और 4 हों, तो एक बहुपद है:",["x²+6x+8","x²−6x+8","x²−2x+4","x²+2x−8"],1,"योग 6 और गुणनफल 8; बहुपद x²−6x+8।"]]},
+{id:3,t:"दो चरों वाले रैखिक समीकरण युग्म",en:"Pair of Linear Equations in Two Variables",note:"प्रतिस्थापन, विलोपन और आलेखीय विधि। a₁/a₂ ≠ b₁/b₂ पर अद्वितीय हल; a₁/a₂=b₁/b₂≠c₁/c₂ पर कोई हल नहीं; तीनों अनुपात बराबर होने पर अनंत हल।",q:[
+["x+y=7 और x−y=1 का हल है:",["x=3,y=4","x=4,y=3","x=5,y=2","x=2,y=5"],1,"दोनों जोड़ने पर 2x=8; x=4 और y=3।"],
+["2x+3y=6 और 4x+6y=12 के हलों की संख्या है:",["कोई नहीं","एक","अनंत","दो"],2,"दूसरा समीकरण पहले का दोगुना है; दोनों एक ही रेखा हैं।"],
+["दो रेखाएँ समानांतर और भिन्न होंगी यदि:",["a₁/a₂=b₁/b₂≠c₁/c₂","a₁/a₂≠b₁/b₂","तीनों अनुपात बराबर","a₁/a₂=c₁/c₂"],0,"समानांतर भिन्न रेखाओं के लिए पहले दो अनुपात बराबर और तीसरा अलग होता है।"],
+["2x+y=5 और x−y=1 में x का मान है:",["1","2","3","4"],1,"जोड़ने पर 3x=6, अतः x=2।"],
+["एक अद्वितीय हल कब होता है?",["रेखाएँ समान हों","रेखाएँ समानांतर हों","रेखाएँ एक बिंदु पर काटें","रेखाएँ अलग-अलग हों और समानांतर"],2,"प्रतिच्छेदी रेखाओं का एक साझा बिंदु होता है।"]]},
+{id:4,t:"द्विघात समीकरण",en:"Quadratic Equations",note:"मानक रूप ax²+bx+c=0, a≠0। विविक्तकर D=b²−4ac; D>0 पर दो भिन्न वास्तविक मूल, D=0 पर समान वास्तविक मूल और D<0 पर कोई वास्तविक मूल नहीं।",q:[
+["x²−5x+6=0 के मूल हैं:",["1,6","2,3","−2,−3","1,5"],1,"(x−2)(x−3)=0।"],
+["विविक्तकर का सूत्र है:",["b²+4ac","b²−4ac","a²−4bc","c²−4ab"],1,"D=b²−4ac।"],
+["D=0 होने पर मूल होते हैं:",["दो भिन्न","दो समान वास्तविक","कोई वास्तविक नहीं","हमेशा शून्य"],1,"शून्य विविक्तकर पर दोनों मूल समान और वास्तविक होते हैं।"],
+["2x²−7x+3=0 के मूलों का योग है:",["7/2","−7/2","3/2","−3/2"],0,"मूलों का योग −b/a=7/2।"],
+["x²=49 के हल हैं:",["7","−7","±7","49"],2,"x²−49=0=(x−7)(x+7)।"]]},
+{id:5,t:"समांतर श्रेढ़ियाँ",en:"Arithmetic Progressions",note:"समांतर श्रेढ़ी में सार्व अंतर स्थिर होता है। nवाँ पद aₙ=a+(n−1)d तथा प्रथम n पदों का योग Sₙ=n/2[2a+(n−1)d]।",q:[
+["3, 7, 11, 15,... का सार्व अंतर है:",["3","4","7","11"],1,"क्रमागत पदों का अंतर 4 है।"],
+["AP का nवाँ पद है:",["a+nd","a+(n−1)d","a−nd","nd−a"],1,"nवें पद का सूत्र aₙ=a+(n−1)d।"],
+["AP 2,5,8,... का 10वाँ पद है:",["26","27","29","30"],2,"a₁₀=2+9×3=29।"],
+["प्रथम 10 प्राकृतिक संख्याओं का योग है:",["45","50","55","60"],2,"S₁₀=10×11/2=55।"],
+["यदि a=5 और d=−2 हो, तो चौथा पद है:",["−1","1","3","7"],0,"a₄=5+3(−2)=−1।"]]},
+{id:6,t:"त्रिभुज",en:"Triangles",note:"समरूपता की कसौटियाँ, मूल समानुपातिकता प्रमेय तथा पाइथागोरस प्रमेय। समरूप त्रिभुजों के क्षेत्रफलों का अनुपात संगत भुजाओं के अनुपात के वर्ग के बराबर होता है।",q:[
+["पाइथागोरस प्रमेय किस त्रिभुज पर लागू होता है?",["समबाहु","समद्विबाहु","समकोण","अधिककोण"],2,"पाइथागोरस प्रमेय समकोण त्रिभुज पर लागू होता है।"],
+["समरूप त्रिभुजों की संगत भुजाओं का अनुपात 2:3 है। क्षेत्रफल अनुपात होगा:",["2:3","4:9","8:27","3:2"],1,"क्षेत्रफल अनुपात = (2/3)² = 4/9।"],
+["6 cm और 8 cm भुजाओं वाले समकोण त्रिभुज का कर्ण है:",["9 cm","10 cm","12 cm","14 cm"],1,"कर्ण=√(6²+8²)=10 cm।"],
+["यदि DE ∥ BC हो, तो मूल समानुपातिकता प्रमेय के अनुसार:",["AD/DB=AE/EC","AD=AE","AB=AC","DE=BC"],0,"समानांतर रेखा अन्य दो भुजाओं को समान अनुपात में बाँटती है।"],
+["AAA समरूपता कसौटी में बराबर होते हैं:",["तीनों संगत कोण","तीनों भुजाएँ","केवल एक भुजा","परिमाप"],0,"तीनों संगत कोण बराबर होने पर त्रिभुज समरूप होते हैं।"]]},
+{id:7,t:"निर्देशांक ज्यामिति",en:"Coordinate Geometry",note:"दो बिंदुओं के बीच दूरी, मध्य-बिंदु और विभाजन सूत्र। दूरी = √[(x₂−x₁)²+(y₂−y₁)²] तथा मध्य-बिंदु=((x₁+x₂)/2,(y₁+y₂)/2)।",q:[
+["(0,0) और (3,4) के बीच दूरी है:",["4","5","6","7"],1,"दूरी=√(3²+4²)=5।"],
+["(2,4) और (6,8) का मध्य-बिंदु है:",["(3,5)","(4,6)","(5,6)","(8,12)"],1,"मध्य-बिंदु=((2+6)/2,(4+8)/2)=(4,6)।"],
+["जिस बिंदु का y-निर्देशांक शून्य हो, वह स्थित होता है:",["x-अक्ष पर","y-अक्ष पर","मूल बिंदु पर हमेशा","किसी वृत्त पर"],0,"y=0 होने पर बिंदु x-अक्ष पर होता है।"],
+["(−2,3) और (4,3) के बीच दूरी है:",["4","5","6","7"],2,"y निर्देशांक समान हैं; दूरी=|4−(−2)|=6।"],
+["तीन संरेख बिंदुओं से बने त्रिभुज का क्षेत्रफल है:",["1","2","शून्य","निर्धारित नहीं"],2,"संरेख बिंदु एक सीधी रेखा पर होते हैं, इसलिए क्षेत्रफल शून्य।"]]},
+{id:8,t:"त्रिकोणमिति का परिचय",en:"Introduction to Trigonometry",note:"समकोण त्रिभुज में sinθ=लंब/कर्ण, cosθ=आधार/कर्ण, tanθ=लंब/आधार। sin²θ+cos²θ=1 तथा tanθ=sinθ/cosθ।",q:[
+["sin 30° का मान है:",["0","1/2","√3/2","1"],1,"sin30°=1/2।"],
+["cos 60° का मान है:",["0","1/2","√3/2","1"],1,"cos60°=1/2।"],
+["tan 45° का मान है:",["0","1/√3","1","√3"],2,"tan45°=1।"],
+["sin²θ+cos²θ बराबर है:",["0","1","tanθ","2"],1,"यह मूल त्रिकोणमितीय सर्वसमिका है।"],
+["tanθ किसके बराबर है?",["cosθ/sinθ","sinθ/cosθ","1/sinθ","1/cosθ"],1,"tanθ=sinθ/cosθ।"]]},
+{id:9,t:"त्रिकोणमिति के कुछ अनुप्रयोग",en:"Some Applications of Trigonometry",note:"ऊँचाई और दूरी के प्रश्नों में उन्नयन कोण तथा अवनमन कोण का उपयोग किया जाता है। क्षैतिज रेखा से ऊपर की दृष्टि का कोण उन्नयन कोण और नीचे की दृष्टि का कोण अवनमन कोण कहलाता है।",q:[
+["क्षैतिज रेखा से ऊपर की ओर देखने पर बना कोण कहलाता है:",["अवनमन कोण","उन्नयन कोण","समकोण","पूरक कोण"],1,"ऊपर देखने पर उन्नयन कोण बनता है।"],
+["किसी मीनार की ऊँचाई 10 m और आधार से दूरी 10 m है। उन्नयन कोण θ के लिए tanθ =",["1/2","1","2","10"],1,"tanθ=लंब/आधार=10/10=1।"],
+["यदि उन्नयन कोण 45° और क्षैतिज दूरी 20 m है, तो ऊँचाई है:",["10 m","20 m","20√3 m","40 m"],1,"tan45°=h/20=1, इसलिए h=20 m।"],
+["अवनमन कोण और समानांतर क्षैतिज रेखा से बना संगत उन्नयन कोण होते हैं:",["असमान","बराबर","पूरक","शून्य"],1,"वैकल्पिक अंतः कोणों के कारण दोनों बराबर होते हैं।"],
+["यदि tanθ=√3 और θ न्यूनकोण है, तो θ =",["30°","45°","60°","90°"],2,"tan60°=√3।"]]},
+{id:10,t:"वृत्त",en:"Circles",note:"वृत्त की स्पर्श रेखा स्पर्श बिंदु पर त्रिज्या पर लंब होती है। बाहरी बिंदु से वृत्त पर खींची गई दोनों स्पर्श रेखाओं की लंबाइयाँ बराबर होती हैं।",q:[
+["स्पर्श बिंदु पर त्रिज्या और स्पर्श रेखा के बीच कोण है:",["30°","45°","60°","90°"],3,"स्पर्श रेखा स्पर्श बिंदु पर त्रिज्या पर लंब होती है।"],
+["बाहरी बिंदु से वृत्त पर खींची गई स्पर्श रेखाओं की लंबाइयाँ:",["असमान","बराबर","दोगुनी","शून्य"],1,"एक बाहरी बिंदु से खींची गई दोनों स्पर्श रेखाएँ बराबर होती हैं।"],
+["यदि OP=13 cm और त्रिज्या OT=5 cm है, तो स्पर्श रेखा PT है:",["8 cm","10 cm","12 cm","18 cm"],2,"समकोण त्रिभुज OPT में PT=√(13²−5²)=12 cm।"],
+["किसी वृत्त पर एक बिंदु पर कितनी स्पर्श रेखाएँ खींची जा सकती हैं?",["एक","दो","तीन","अनंत"],0,"किसी बिंदु पर वृत्त की केवल एक स्पर्श रेखा होती है।"],
+["स्पर्श रेखा वृत्त को कितने बिंदुओं पर छूती है?",["शून्य","एक","दो","तीन"],1,"स्पर्श रेखा वृत्त को ठीक एक बिंदु पर छूती है।"]]},
+{id:11,t:"वृत्तों से संबंधित क्षेत्रफल",en:"Areas Related to Circles",note:"वृत्त की परिधि 2πr, क्षेत्रफल πr², चाप की लंबाई (θ/360°)×2πr और त्रिज्यखंड का क्षेत्रफल (θ/360°)×πr² होता है।",q:[
+["त्रिज्या r वाले वृत्त का क्षेत्रफल है:",["2πr","πr²","πd","πr"],1,"वृत्त का क्षेत्रफल πr² होता है।"],
+["त्रिज्या 7 cm वाले वृत्त की परिधि (π=22/7) है:",["22 cm","44 cm","49 cm","154 cm"],1,"2×22/7×7=44 cm।"],
+["त्रिज्या 7 cm वाले वृत्त का क्षेत्रफल (π=22/7) है:",["44 cm²","77 cm²","154 cm²","308 cm²"],2,"πr²=22/7×49=154 cm²।"],
+["90° के त्रिज्यखंड का क्षेत्रफल पूरे वृत्त के क्षेत्रफल का कितना भाग है?",["1/2","1/3","1/4","1/8"],2,"90/360=1/4।"],
+["वृत्त की परिधि का सूत्र है:",["πr²","2πr","4πr²","πr³"],1,"परिधि=2πr।"]]},
+{id:12,t:"पृष्ठीय क्षेत्रफल और आयतन",en:"Surface Areas and Volumes",note:"घनाभ, बेलन, शंकु, गोला और अर्धगोला के पृष्ठीय क्षेत्रफल एवं आयतन के सूत्रों का प्रयोग। बेलन का आयतन πr²h, शंकु का आयतन ⅓πr²h और गोले का आयतन 4/3πr³ है।",q:[
+["बेलन का आयतन है:",["πr²h","2πrh","πrl","4πr²"],0,"बेलन का आयतन आधार क्षेत्रफल × ऊँचाई = πr²h।"],
+["गोले का आयतन है:",["4πr²","4/3πr³","2/3πr³","πr²h"],1,"गोले का आयतन 4/3πr³।"],
+["शंकु का आयतन है:",["πr²h","1/2πr²h","1/3πr²h","2πrh"],2,"शंकु का आयतन बेलन के समान आधार और ऊँचाई के आयतन का एक-तिहाई होता है।"],
+["घन की भुजा a हो, तो आयतन है:",["a²","4a²","a³","6a²"],2,"घन का आयतन a×a×a=a³।"],
+["गोले का पृष्ठीय क्षेत्रफल है:",["πr²","2πr²","3πr²","4πr²"],3,"गोले का पृष्ठीय क्षेत्रफल 4πr²।"]]},
+{id:13,t:"सांख्यिकी",en:"Statistics",note:"वर्गीकृत आँकड़ों का माध्य, माध्यक और बहुलक। माध्य=Σfᵢxᵢ/Σfᵢ। माध्यक= l+[(N/2−cf)/f]h तथा बहुलक=l+[(f₁−f₀)/(2f₁−f₀−f₂)]h।",q:[
+["2, 4, 6, 8 का माध्य है:",["4","5","6","7"],1,"माध्य=(2+4+6+8)/4=5।"],
+["किसी आँकड़ा समूह में सबसे अधिक बार आने वाला मान कहलाता है:",["माध्य","माध्यक","बहुलक","परास"],2,"सबसे अधिक बार आने वाला मान बहुलक कहलाता है।"],
+["व्यवस्थित आँकड़ों का मध्य मान कहलाता है:",["माध्य","माध्यक","बहुलक","बारंबारता"],1,"मध्य स्थिति का मान माध्यक होता है।"],
+["वर्गीकृत आँकड़ों के माध्य के लिए सही सूत्र है:",["Σfᵢ/Σxᵢ","Σfᵢxᵢ/Σfᵢ","Σxᵢ/Σfᵢ","Σfᵢxᵢ"],1,"माध्य=Σfᵢxᵢ/Σfᵢ।"],
+["यदि सभी प्रेक्षण समान हों, तो माध्य, माध्यक और बहुलक:",["अलग होंगे","समान होंगे","शून्य होंगे","अनिश्चित होंगे"],1,"सभी मान समान होने पर तीनों माप वही मान होंगे।"]]},
+{id:14,t:"प्रायिकता",en:"Probability",note:"किसी घटना की प्रायिकता P(E)=अनुकूल परिणामों की संख्या/कुल समान संभावित परिणामों की संख्या। प्रायिकता 0 और 1 के बीच होती है।",q:[
+["एक निष्पक्ष पासा फेंकने पर 6 आने की प्रायिकता है:",["1/2","1/3","1/6","1"],2,"एक अनुकूल परिणाम और कुल छह परिणाम; प्रायिकता=1/6।"],
+["एक सिक्का उछालने पर चित आने की प्रायिकता है:",["0","1/4","1/2","1"],2,"दो समान संभावित परिणामों में एक चित है।"],
+["किसी असंभव घटना की प्रायिकता है:",["0","1/2","1","2"],0,"असंभव घटना की प्रायिकता 0 होती है।"],
+["किसी निश्चित घटना की प्रायिकता है:",["0","1/4","1/2","1"],3,"निश्चित घटना की प्रायिकता 1 होती है।"],
+["एक पासा फेंकने पर सम संख्या आने की प्रायिकता है:",["1/6","1/3","1/2","2/3"],2,"सम परिणाम 2,4,6 हैं; 3/6=1/2।"]]}
+];
+const params=new URLSearchParams(location.search);
+let student=params.get("student")||"विद्यार्थी";
+try{const saved=JSON.parse(localStorage.getItem("sht_weekly_student")||"null");if(saved&&saved.name)student=saved.name;}catch(e){}
+document.getElementById("studentLabel").textContent=student;
+const select=document.getElementById("chapterSelect");
+select.innerHTML=chapters.map(c=>'<option value="'+c.id+'">Lesson '+c.id+' – '+c.t+' ('+c.en+')</option>').join("");
+let current=Number(params.get("chapter"))||1;if(!chapters.some(c=>c.id===current))current=1;select.value=String(current);
+function renderChapter(){current=Number(select.value);const c=chapters.find(x=>x.id===current);document.getElementById("chapterTitle").innerHTML='<p class="text-xs font-bold text-indigo-700">LESSON '+c.id+' · '+c.en+'</p><h2 class="text-2xl font-extrabold mt-1">'+c.t+'</h2><p class="text-sm text-slate-600 mt-2">'+c.note+'</p>';document.getElementById("quizForm").innerHTML=c.q.map((q,i)=>'<fieldset class="border rounded-xl p-4 mb-3"><legend class="font-bold">'+(i+1)+'. '+q[0]+'</legend>'+q[1].map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'<p id="exp'+i+'" class="hidden text-sm mt-2"></p></fieldset>').join('')+'<button class="w-full rounded-xl bg-indigo-700 text-white font-bold py-3 mt-2" type="submit">Test Submit करें और Rank देखें</button>';document.getElementById("result").innerHTML="";}
+select.addEventListener("change",renderChapter);
+document.getElementById("quizForm").addEventListener("submit",async e=>{e.preventDefault();const c=chapters.find(x=>x.id===current);let score=0,answered=0;c.q.forEach((q,i)=>{const chosen=document.querySelector('input[name="q'+i+'"]:checked'),p=document.getElementById("exp"+i);p.classList.remove("hidden");if(chosen){answered++;const ok=Number(chosen.value)===q[2];if(ok)score++;p.textContent=(ok?"✓ सही। ":"✗ सही उत्तर: ")+q[1][q[2]]+" — "+q[3];p.className="text-sm mt-2 "+(ok?"text-green-700":"text-rose-700");}else{p.textContent="उत्तर नहीं चुना। सही उत्तर: "+q[1][q[2]]+" — "+q[3];p.className="text-sm mt-2 text-rose-700";}});const pct=Math.round(score/c.q.length*100);document.getElementById("result").innerHTML='<div class="rounded-xl bg-indigo-50 p-4"><b class="text-xl">आपका स्कोर: '+score+'/5 ('+pct+'%)</b><p class="text-sm mt-1">उत्तर दिए: '+answered+'/5 · '+c.t+'</p><button id="retry" class="mt-3 rounded-lg bg-indigo-700 text-white px-4 py-2 font-bold">इसी टेस्ट को दोबारा दें</button></div>';document.getElementById("retry").addEventListener("click",renderChapter);const key="sht_class10_chapter_rank";let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||"[]");}catch(err){}rows.push({name:student,chapter:c.id,title:c.t,score,total:5,pct,date:new Date().toLocaleDateString("en-IN")});rows=rows.slice(-100);try{localStorage.setItem(key,JSON.stringify(rows));}catch(err){}renderRanks();if(db){try{const {error}=await db.from("test_results").insert({student_name:student,class_level:10,subject:"Maths Lesson "+c.id+" - "+c.t,score,total_questions:5,accuracy:pct});if(error)throw error;document.getElementById("rankStatus").textContent="ऑनलाइन रिजल्ट सेव हो गया।";}catch(err){document.getElementById("rankStatus").textContent="डिवाइस पर रिजल्ट सेव है; ऑनलाइन रैंक उपलब्ध नहीं हो सकी।";}}});
+async function renderRanks(){let rows=[];try{rows=JSON.parse(localStorage.getItem("sht_class10_chapter_rank")||"[]");}catch(e){}const local=rows.slice().reverse().slice(0,10).map((r,i)=>'<div class="border-b py-2">#'+(i+1)+' '+r.name+' · Lesson '+r.chapter+' · '+r.score+'/5</div>').join("");document.getElementById("rankList").innerHTML=local||"अभी कोई स्थानीय रिजल्ट नहीं है।";if(db){try{const since=new Date();since.setDate(since.getDate()-7);const {data,error}=await db.from("test_results").select("student_name,subject,score,total_questions,accuracy,created_at").gte("created_at",since.toISOString()).ilike("subject","Maths Lesson %").order("score",{ascending:false}).order("accuracy",{ascending:false}).limit(10);if(error)throw error;if(data&&data.length){document.getElementById("rankList").innerHTML=data.map((r,i)=>'<div class="border-b py-2">#'+(i+1)+' '+String(r.student_name).replace(/[&<>]/g,"")+' · '+String(r.subject).replace(/[&<>]/g,"")+' · '+r.score+'/'+r.total_questions+'</div>').join("");document.getElementById("rankStatus").textContent="ऑनलाइन साप्ताहिक रैंक";}else{document.getElementById("rankStatus").textContent="इस सप्ताह ऑनलाइन रिजल्ट अभी उपलब्ध नहीं है।";}}catch(e){document.getElementById("rankStatus").textContent="ऑनलाइन रैंक कनेक्ट नहीं हुई; स्थानीय रिकॉर्ड दिख रहा है।";}}}
+renderChapter();renderRanks();
+</script></body></html>

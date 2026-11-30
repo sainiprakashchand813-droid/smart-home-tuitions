@@ -256,22 +256,20 @@ const socialSciencePaperPicker=selectedBoard==='RBSE'&&c==='10'&&mode==='weekly'
 // विज्ञान का अलग full-length पेपर question-bank pool में नहीं है; उसे pool-empty जाँच से बाहर रखें।
 if(pool.length<1&&!sciencePaperPicker&&!socialSciencePaperPicker&&!realNumbersPicker){alert('इस कक्षा/विषय का पेपर अभी उपलब्ध नहीं है। कक्षा 10, RBSE और Weekly Test चुनकर विज्ञान विषय चुनें।');return;}
 const target=Math.min(20,pool.length);
-$('start').disabled=true;$('start').textContent='टेस्ट शुरू हो रहा है…';
-$('registrationStatus').textContent='';
 const weeklyProfile={name:activeStudent,mobile:mobile,board:$('studentBoard').value,classLevel:'Class '+c,registeredAt:new Date().toISOString()};
-sessionStorage.setItem('sht_weekly_student',JSON.stringify(weeklyProfile));
-localStorage.setItem('sht_weekly_student',JSON.stringify(weeklyProfile));
-try{
- if(!db) throw new Error('Supabase client उपलब्ध नहीं है।');
- const {error:leadError}=await db.from('student_leads').insert({student_name:activeStudent,mobile_number:mobile,board:$('studentBoard').value,class_level:'Class '+c,city:'Jaipur',address:address,resource:'Online Test',consent:true,consent_by:'student_or_guardian'});
- if(leadError) throw leadError;
- $('registrationStatus').textContent='रजिस्ट्रेशन सफलतापूर्वक सेव हो गया। अब उपलब्ध पेपर चुनें।';
-}catch(e){
- console.error('Student registration online save failed:',e);
- $('registrationStatus').textContent='आपका रजिस्ट्रेशन इस डिवाइस पर सेव है। ऑनलाइन रिकॉर्ड अभी सेव नहीं हो पाया; आप टेस्ट जारी रख सकते हैं।';
-}finally{
- $('start').disabled=false;
- $('start').textContent='रजिस्ट्रेशन करें और पेपर देखें →';
+try{sessionStorage.setItem('sht_weekly_student',JSON.stringify(weeklyProfile));localStorage.setItem('sht_weekly_student',JSON.stringify(weeklyProfile));}catch(storageError){console.warn('Local registration storage unavailable:',storageError);}
+$('start').disabled=false;
+$('start').textContent='रजिस्ट्रेशन करें और पेपर देखें →';
+$('registrationStatus').textContent='रजिस्ट्रेशन इस डिवाइस पर सेव है। पेपर खुल रहा है…';
+// Online lead capture must never block the test picker if Supabase is slow or unavailable.
+if(db){
+ Promise.race([
+  db.from('student_leads').insert({student_name:activeStudent,mobile_number:mobile,board:$('studentBoard').value,class_level:'Class '+c,city:'Jaipur',address:address,resource:'Online Test',consent:true,consent_by:'student_or_guardian'}),
+  new Promise((_,reject)=>setTimeout(()=>reject(new Error('Online save timed out')),5000))
+ ]).then(({error:leadError})=>{
+  if(leadError) throw leadError;
+  $('registrationStatus').textContent='रजिस्ट्रेशन सेव हो गया। अब उपलब्ध पेपर चुनें।';
+ }).catch(e=>{console.warn('Online lead save skipped; local registration continues:',e);});
 }
 if(realNumbersPicker){
  $('setup').classList.add('hidden');

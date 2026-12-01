@@ -58,4 +58,9 @@ questions.forEach((q,i)=>{const d=document.createElement('fieldset');d.className
 const answerList=document.getElementById('answer-list');
 questions.forEach((q,i)=>{const li=document.createElement('li');li.innerHTML='<b>'+q[1][q[2]]+'</b>';answerList.appendChild(li)});
 document.getElementById('submitQuiz').addEventListener('click',()=>{let score=0,answered=0;questions.forEach((q,i)=>{const a=form.querySelector('input[name="q'+i+'"]:checked');if(a){answered++;if(Number(a.value)===q[2])score++}});document.getElementById('score').textContent='Your score: '+score+'/20 | Attempted: '+answered+'/20'+(answered<20?' — Please attempt all questions for complete practice.':'');document.getElementById('test-answers').scrollIntoView({behavior:'smooth',block:'start'});});
-</script></body></html>
+</script>
+<!-- Smart Home Tuitions: site-wide one-step back button -->
+<style id="sht-global-back-style">#sht-global-back{position:fixed;left:18px;bottom:22px;z-index:99999;width:48px;height:48px;border:0;border-radius:50%;background:#123b68;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}#sht-global-back:focus-visible{outline:3px solid #f5b942;outline-offset:3px}@media(max-width:600px){#sht-global-back{left:14px;bottom:16px;width:46px;height:46px}}</style>
+<button id="sht-global-back" type="button" aria-label="Go back one step" title="एक कदम पीछे जाएँ">‹</button>
+<script id="sht-global-back-script">(function(){var b=document.getElementById('sht-global-back');if(!b)return;b.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return;}}catch(e){}if(history.length>1){history.back();}else{location.href='/smart-home-tuitions/';}});})();</script>
+</body></html>

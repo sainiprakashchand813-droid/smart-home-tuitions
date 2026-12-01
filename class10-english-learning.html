@@ -235,6 +235,8 @@ document.getElementById('en').addEventListener('click',()=>{language='en';docume
     });
   }
   function paintPage(lang){
+    hiBtn?.classList.toggle('bg-indigo-700',lang==='hi'); hiBtn?.classList.toggle('text-white',lang==='hi'); hiBtn?.classList.toggle('bg-white',lang!=='hi'); hiBtn?.classList.toggle('border',lang!=='hi');
+    enBtn?.classList.toggle('bg-indigo-700',lang==='en'); enBtn?.classList.toggle('text-white',lang==='en'); enBtn?.classList.toggle('bg-white',lang!=='en'); enBtn?.classList.toggle('border',lang!=='en');
     document.documentElement.lang=lang;
     const h=document.querySelector('main section h1');
     if(h) h.innerHTML=lang==='hi'?'कक्षा 10 <span class="text-indigo-200">अंग्रेज़ी</span>':'English <span class="text-indigo-200">अंग्रेज़ी</span>';

@@ -250,6 +250,8 @@ document.getElementById('en').addEventListener('click',()=>{language='en';docume
   hiBtn?.addEventListener('click',()=>paintPage('hi'));
   enBtn?.addEventListener('click',()=>paintPage('en'));
   paintPage('en');
+  // Show the requested first lesson immediately when the page opens.
+  openChapter(0);
 })();
 </script>
 </body></html>

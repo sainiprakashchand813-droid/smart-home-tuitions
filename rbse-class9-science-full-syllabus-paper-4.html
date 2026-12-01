@@ -26,4 +26,9 @@ function finish(){if(finished)return;finished=true;clearInterval(tick);let score
 $('begin').addEventListener('click',()=>{$('intro').classList.add('hidden');$('exam').classList.remove('hidden');draw();tick=setInterval(()=>{remaining--;$('timer').textContent=fmt(remaining);if(remaining<=0)finish();},1000);});
 $('submit').addEventListener('click',()=>{if(confirm('क्या आप पूरा प्रश्नपत्र जमा करना चाहते हैं?'))finish();});
 const p=(()=>{try{return JSON.parse(sessionStorage.getItem('sht_weekly_student')||localStorage.getItem('sht_weekly_student')||'null')}catch(e){return null}})();if(p&&p.name)$('profileNote').textContent='नमस्ते '+p.name+' जी! आपका विद्यार्थी प्रोफाइल उपलब्ध है।';
-</script></body></html>
+</script>
+<!-- Smart Home Tuitions: site-wide one-step back button -->
+<style id="sht-global-back-style">#sht-global-back{position:fixed;left:18px;bottom:22px;z-index:99999;width:48px;height:48px;border:0;border-radius:50%;background:#123b68;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}#sht-global-back:focus-visible{outline:3px solid #f5b942;outline-offset:3px}@media(max-width:600px){#sht-global-back{left:14px;bottom:16px;width:46px;height:46px}}</style>
+<button id="sht-global-back" type="button" aria-label="Go back one step" title="एक कदम पीछे जाएँ">‹</button>
+<script id="sht-global-back-script">(function(){var b=document.getElementById('sht-global-back');if(!b)return;b.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return;}}catch(e){}if(history.length>1){history.back();}else{location.href='/smart-home-tuitions/';}});})();</script>
+</body></html>

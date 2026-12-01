@@ -33,7 +33,7 @@ body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border
 <button type="button" data-subject="math" class="subject-tab border-2 border-indigo-600 bg-indigo-50 rounded-xl p-3 text-left font-bold">➗ Mathematics<br><span class="text-xs font-normal">गणित · 14 Lessons</span></button>
 <button type="button" data-subject="science" class="subject-tab border rounded-xl p-3 text-left font-bold">🔬 Science<br><span class="text-xs font-normal">विज्ञान · 13 Chapters</span></button>
 <button type="button" data-subject="sst" class="subject-tab border rounded-xl p-3 text-left font-bold">🌍 Social Science<br><span class="text-xs font-normal">सामाजिक विज्ञान</span></button>
-<button type="button" data-subject="english" class="subject-tab border rounded-xl p-3 text-left font-bold">📖 English<br><span class="text-xs font-normal">अंग्रेज़ी</span></button>
+<button type="button" data-subject="english" class="subject-tab border rounded-xl p-3 text-left font-bold">📖 English<br><span class="text-xs font-normal">अंग्रेज़ी · 1 Lesson</span></button>
 <button type="button" data-subject="hindi" class="subject-tab border rounded-xl p-3 text-left font-bold">🪶 Hindi<br><span class="text-xs font-normal">हिन्दी</span></button>
 <button type="button" data-subject="sanskrit" class="subject-tab border rounded-xl p-3 text-left font-bold">🕉️ Sanskrit<br><span class="text-xs font-normal">संस्कृत</span></button>
 </div></div>
@@ -156,21 +156,20 @@ const SUPABASE_URL="https://xjrafailggycxyxakqbm.supabase.co";
 const SUPABASE_KEY="sb_publishable_tCFBcs_pRssMD0or0VFa4g_oN9695QN";
 const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 const subjectPages={science:["Science","class10-science-learning.html"],sst:["Social Science","class10-social-science-learning.html"],english:["English","class10-english-learning.html"],hindi:["Hindi","class10-hindi-learning.html"],sanskrit:["Sanskrit","class10-sanskrit-learning.html"]};
+const mathLessons=document.getElementById('mathLessons');
+const originalMathLessonsHTML=mathLessons.innerHTML;
+const englishLessonsHTML=document.getElementById('englishLessonsPanel').innerHTML;
 function selectSubject(key){
  const math=document.getElementById('mathLessons'),panel=document.getElementById('otherSubjectPanel');
- const frame=document.getElementById('subjectFrame'),english=document.getElementById('englishLessonsPanel');
+ const frame=document.getElementById('subjectFrame');
  document.querySelectorAll('.subject-tab').forEach(b=>{const active=b.dataset.subject===key;b.classList.toggle('border-indigo-600',active);b.classList.toggle('bg-indigo-50',active);b.classList.toggle('border-2',active);});
- if(key==='math'){math.classList.remove('hidden');panel.classList.add('hidden');return;}
+ if(key==='math'){math.innerHTML=originalMathLessonsHTML;math.classList.remove('hidden');panel.classList.add('hidden');return;}
+ if(key==='english'){math.innerHTML=englishLessonsHTML;math.classList.remove('hidden');panel.classList.add('hidden');const btn=math.querySelector('#englishChapterOne');if(btn)btn.addEventListener('click',()=>math.querySelector('#englishChapterOneContent').scrollIntoView({behavior:'smooth',block:'start'}));math.scrollIntoView({behavior:'smooth',block:'start'});return;}
  const item=subjectPages[key];if(!item)return;
  math.classList.add('hidden');panel.classList.remove('hidden');
  document.getElementById('otherSubjectTitle').textContent=item[0]+' — Chapter Lessons';
- if(key==='english'){
-   frame.classList.add('hidden');english.classList.remove('hidden');
-   document.getElementById('englishChapterOne').onclick=()=>document.getElementById('englishChapterOneContent').scrollIntoView({behavior:'smooth',block:'start'});
- }else{
-   english.classList.add('hidden');frame.classList.remove('hidden');
-   frame.src=item[1]+'?inside=registered&v=20261201subject';
- }
+ document.getElementById('englishLessonsPanel').classList.add('hidden');frame.classList.remove('hidden');
+ frame.src=item[1]+'?inside=registered&v=20261201subject';
  panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('.subject-tab').forEach(b=>b.addEventListener('click',()=>selectSubject(b.dataset.subject)));

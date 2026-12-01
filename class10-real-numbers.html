@@ -91,4 +91,67 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setV
 <style id="sht-global-back-style">#sht-global-back{position:fixed;left:18px;bottom:22px;z-index:99999;width:48px;height:48px;border:0;border-radius:50%;background:#123b68;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}#sht-global-back:focus-visible{outline:3px solid #f5b942;outline-offset:3px}@media(max-width:600px){#sht-global-back{left:14px;bottom:16px;width:46px;height:46px}}</style>
 <button id="sht-global-back" type="button" aria-label="Go back one step" title="एक कदम पीछे जाएँ">‹</button>
 <script id="sht-global-back-script">(function(){var b=document.getElementById('sht-global-back');if(!b)return;b.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return;}}catch(e){}if(history.length>1){history.back();}else{location.href='/smart-home-tuitions/';}});})();</script>
+
+<script id="sht-real-numbers-expanded">
+/* Expanded original NCERT-aligned lesson content; topic tests and weekly test remain unchanged. */
+lesson = function(){
+ const sections = [
+ ["1.1 वास्तविक संख्याओं का परिचय","Real Numbers: Introduction",
+ "गणित में संख्याओं के अलग-अलग समूह होते हैं। प्राकृतिक संख्याएँ 1,2,3,… गिनती के लिए हैं। पूर्ण संख्याओं में 0 भी शामिल होता है। पूर्णांक में ऋणात्मक संख्याएँ, शून्य और धनात्मक संख्याएँ आती हैं। परिमेय संख्या वह है जिसे p/q के रूप में लिखा जा सके, जहाँ p और q पूर्णांक हों तथा q≠0। जैसे 3/5, −7/2, 4 और 0.25 सभी परिमेय हैं। अपरिमेय संख्या को ऐसे भिन्न के रूप में नहीं लिखा जा सकता; जैसे √2, √3 और π। परिमेय तथा अपरिमेय संख्याओं को मिलाकर वास्तविक संख्याएँ बनती हैं। संख्या रेखा पर प्रत्येक वास्तविक संख्या का एक निश्चित स्थान होता है।",
+ "Natural numbers, whole numbers, integers, rational numbers and irrational numbers together describe the real number system. Every real number has a unique position on the number line."],
+ ["1.2 यूक्लिड विभाजन एल्गोरिथ्म","Euclid’s Division Algorithm",
+ "यूक्लिड विभाजन एल्गोरिथ्म दो धनात्मक पूर्णांकों का महत्तम समापवर्तक (HCF) ज्ञात करने की विधि है। यदि a और b धनात्मक पूर्णांक हैं तथा a>b, तो ऐसे अद्वितीय पूर्णांक q और r मिलते हैं कि a=bq+r और 0≤r<b। यहाँ a भाज्य, b भाजक, q भागफल और r शेषफल है। HCF निकालने के लिए बड़ी संख्या को छोटी संख्या से भाग देते हैं। फिर भाजक को पिछले शेषफल से भाग देते हैं। यह प्रक्रिया तब तक दोहराते हैं जब तक शेषफल शून्य न हो जाए। अंतिम शून्येतर शेषफल HCF होता है।",
+ "For positive integers a>b, write a=bq+r with 0≤r<b. Repeated division gives the HCF as the last non-zero remainder."],
+ ["उदाहरण 1: 135 और 225 का HCF","Example 1: HCF of 135 and 225",
+ "225=135×1+90; 135=90×1+45; 90=45×2+0। अंतिम शून्येतर शेषफल 45 है, इसलिए HCF(225,135)=45। ध्यान दें कि भाग देने का क्रम और प्रत्येक नया भाजक-शेषफल सही रखना आवश्यक है।",
+ "225=135×1+90; 135=90×1+45; 90=45×2+0. Hence HCF=45."],
+ ["1.3 अंकगणित की आधारभूत प्रमेय","Fundamental Theorem of Arithmetic",
+ "अंकगणित की आधारभूत प्रमेय के अनुसार प्रत्येक भाज्य संख्या को अभाज्य संख्याओं के गुणनफल के रूप में व्यक्त किया जा सकता है और अभाज्य गुणनखंडों के क्रम को छोड़कर यह गुणनखंडन अद्वितीय होता है। अभाज्य संख्या के ठीक दो भिन्न धनात्मक गुणनखंड होते हैं—1 और स्वयं वह संख्या। 1 अभाज्य संख्या नहीं है। उदाहरण के लिए 140=2×2×5×7=2²×5×7। इसे अलग क्रम में लिखने पर भी अभाज्य गुणनखंड वही रहते हैं। यही अद्वितीयता है।",
+ "Every composite integer has a prime factorisation, unique apart from the order of the prime factors. For example, 140=2²×5×7."],
+ ["अभाज्य गुणनखंडों से HCF और LCM","Finding HCF and LCM using prime factors",
+ "दो या अधिक संख्याओं का HCF निकालने के लिए केवल उभयनिष्ठ अभाज्य गुणनखंडों की न्यूनतम घातों का गुणनफल लेते हैं। LCM के लिए सभी संख्याओं में उपस्थित प्रत्येक अभाज्य गुणनखंड की अधिकतम घात लेते हैं। उदाहरण: 12=2²×3 और 18=2×3²। इसलिए HCF=2×3=6 तथा LCM=2²×3²=36। दो धनात्मक पूर्णांकों a और b के लिए HCF(a,b)×LCM(a,b)=a×b। यह संबंध दो संख्याओं के लिए उपयोगी है; तीन संख्याओं पर इसे बिना जाँच लागू न करें।",
+ "For HCF take the minimum powers of common primes; for LCM take the maximum powers of all primes. For two positive integers, HCF×LCM=product of the integers."],
+ ["हल किया उदाहरण: HCF और LCM","Solved example: HCF and LCM",
+ "संख्याएँ 96 और 404 लें। 96=2⁵×3 तथा 404=2²×101। HCF=2²=4। LCM=2⁵×3×101=9696। जाँच: 4×9696=38784 और 96×404=38784। दोनों बराबर हैं, इसलिए उत्तर की जाँच सही है।",
+ "96=2⁵×3 and 404=2²×101. Thus HCF=4 and LCM=2⁵×3×101=9696. Their product check agrees."],
+ ["1.4 अपरिमेय संख्याएँ और उनका प्रमाण","Irrational Numbers and Proof",
+ "ऐसी वास्तविक संख्या जिसे p/q के रूप में व्यक्त नहीं किया जा सकता, जहाँ p,q पूर्णांक और q≠0 हों, अपरिमेय कहलाती है। √2, √3 और √5 इसके उदाहरण हैं। √4=2 परिमेय है, इसलिए प्रत्येक वर्गमूल अपरिमेय नहीं होता। यदि किसी प्राकृतिक संख्या का अभाज्य गुणनखंडन पूर्ण वर्ग नहीं है, तो उसका वर्गमूल अपरिमेय होता है। प्रमाण में विरोधाभास विधि अपनाते हैं: पहले विपरीत मान्यता लेते हैं और फिर उससे असंभव परिणाम प्राप्त करते हैं।",
+ "An irrational number cannot be expressed as p/q with integers p and q≠0. Not every square root is irrational: √4=2 is rational."],
+ ["प्रमाण: √2 अपरिमेय है","Proof: √2 is irrational",
+ "मान लें कि √2 परिमेय है। तब √2=a/b लिखा जा सकता है, जहाँ a और b सह-अभाज्य पूर्णांक हैं तथा b≠0। दोनों ओर वर्ग करने पर 2=a²/b², अर्थात a²=2b²। इससे a² सम है, इसलिए a सम होगा। मानें a=2k। रखने पर 4k²=2b², अतः b²=2k² और b भी सम है। इस प्रकार a और b दोनों 2 से विभाजित हैं, जबकि हमने उन्हें सह-अभाज्य माना था। यह विरोधाभास है। अतः √2 अपरिमेय है। इसी प्रकार उपयुक्त अभाज्य p के लिए √p की अपरिमेयता सिद्ध की जा सकती है।",
+ "Assume √2=a/b in lowest terms. Squaring gives a²=2b², so a is even. Substituting a=2k shows b is even too, contradicting that a and b are coprime. Therefore √2 is irrational."],
+ ["1.5 परिमेय संख्याओं का दशमलव प्रसार","Decimal Expansion of Rational Numbers",
+ "परिमेय संख्या का दशमलव प्रसार या तो सांत होता है या असांत आवर्ती। यदि p/q सरलतम रूप में है और q के अभाज्य गुणनखंड केवल 2 और 5 हैं (अर्थात q=2ᵐ5ⁿ), तो दशमलव प्रसार सांत होगा। उदाहरण: 13/40 में 40=2³×5 है, इसलिए 13/40=0.325। यदि सरलतम रूप में हर में 2 और 5 के अतिरिक्त कोई अन्य अभाज्य गुणनखंड है, तो दशमलव प्रसार असांत आवर्ती होगा। उदाहरण: 7/12 में 12=2²×3 है, इसलिए इसका दशमलव प्रसार 0.58333… है।",
+ "A rational number has a terminating decimal if the denominator in lowest terms has only prime factors 2 and/or 5. Otherwise its decimal expansion is non-terminating recurring."],
+ ["परीक्षा के लिए मुख्य सावधानियाँ","Exam Tips and Common Errors",
+ "1. भिन्न को पहले सरलतम रूप में लाएँ; हर के गुणनखंड देखने से पहले अंश और हर का HCF निकालें। 2. HCF में न्यूनतम घात और LCM में अधिकतम घात लें। 3. यूक्लिड एल्गोरिथ्म में शेषफल हमेशा भाजक से छोटा होना चाहिए। 4. 1 न अभाज्य है, न भाज्य। 5. √n को देखकर तुरंत अपरिमेय न कहें; √9=3 इसका उदाहरण है। 6. विरोधाभास वाले प्रमाण में शुरुआत में सह-अभाज्य अंश और हर मानना न भूलें। 7. उत्तर के साथ चरण और कारण लिखें; केवल अंतिम उत्तर लिखने से पूरे अंक नहीं मिलते।",
+ "Reduce fractions first, use minimum powers for HCF and maximum powers for LCM, and show each logical step in proofs."]
+ ];
+ const h = lang==='hi';
+ panel.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-sm text-indigo-700 font-bold">CHAPTER 1 · NCERT-ALIGNED COMPLETE NOTES</p><h2 class="text-2xl font-extrabold mt-1">'+(h?'वास्तविक संख्याएँ':'Real Numbers')+'</h2><p class="text-sm text-slate-500 mt-1">'+(h?'विस्तृत अवधारणाएँ, नियम, प्रमाण और हल किए उदाहरण':'Detailed concepts, rules, proofs and solved examples')+'</p></div><button id="langBtn" class="border rounded-lg px-3 py-2 font-semibold">'+(h?'Switch to English':'हिंदी में पढ़ें')+'</button></div>'+
+ '<div class="mt-4 rounded-xl bg-indigo-50 border border-indigo-100 p-4"><b>'+(h?'अध्याय का अध्ययन क्रम':'Chapter roadmap')+'</b><p class="mt-2 text-sm leading-6">'+sections.map((x,i)=>(i+1)+'. '+(h?x[0]:x[1])).join(' · ')+'</p></div>'+
+ sections.map((x,i)=>'<article class="border rounded-xl p-4 mt-4"><h3 class="font-extrabold text-lg text-indigo-950">'+(h?x[0]:x[1])+'</h3><p class="mt-3 leading-8 whitespace-pre-line">'+(h?x[2]:x[3])+'</p><div class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-600"><b>'+(h?'याद रखें':'Remember')+':</b> '+(h?x[3]:x[2])+'</div></article>').join('')+
+ '<section class="mt-5 border-2 border-indigo-200 rounded-xl p-4"><h3 class="text-xl font-extrabold">'+(h?'हल किए गए अभ्यास प्रश्न':'Solved Practice Questions')+'</h3>'+
+ (h?[
+ ['प्रश्न 1. यूक्लिड एल्गोरिथ्म से 867 और 255 का HCF ज्ञात करें।','867=255×3+102; 255=102×2+51; 102=51×2+0। अतः HCF=51।'],
+ ['प्रश्न 2. 156 और  할?','156=2²×3×13 तथा 260=2²×5×13। HCF=2²×13=52 और LCM=2²×3×5×13=780।'],
+ ['प्रश्न 3. जाँचें कि 6ⁿ का अंतिम अंक शून्य हो सकता है या नहीं।','6ⁿ=2ⁿ×3ⁿ में 5 गुणनखंड नहीं है। किसी संख्या का अंतिम अंक 0 होने के लिए वह 10 से विभाज्य होनी चाहिए, अर्थात उसमें 2 और 5 दोनों गुणनखंड होने चाहिए। इसलिए 6ⁿ का अंतिम अंक 0 नहीं हो सकता।'],
+ ['प्रश्न 4. 17/125 का दशमलव प्रसार सांत होगा या असांत?','125=5³ है। हर के अभाज्य गुणनखंड केवल 5 हैं, इसलिए दशमलव प्रसार सांत होगा। 17/125=0.136।'],
+ ['प्रश्न 5. क्या 3+2√5 परिमेय है?','नहीं। यदि 3+2√5 परिमेय होता, तो 2√5 भी परिमेय होता और  √5 परिमेय निकलता, जो असत्य है। अतः 3+2√5 अपरिमेय है।']
+ ]:[
+ ['Q1. Find HCF of 867 and 255 using Euclid’s algorithm.','867=255×3+102; 255=102×2+51; 102=51×2+0. Hence HCF=51.'],
+ ['Q2. Find HCF and LCM of 156 and 260.','156=2²×3×13 and 260=2²×5×13. HCF=52 and LCM=780.'],
+ ['Q3. Can 6ⁿ end with digit zero?','No. 6ⁿ has no factor 5, so it is not divisible by 10.'],
+ ['Q4. Is the decimal expansion of 17/125 terminating?','Yes. 125=5³, so 17/125=0.136.'],
+ ['Q5. Is 3+2√5 rational?','No. If it were rational, √5 would be rational, a contradiction.']
+ ]).map((q,i)=>'<div class="mt-3 rounded-lg bg-slate-50 p-3"><p class="font-bold">'+q[0]+'</p><p class="mt-2 text-sm leading-7">'+q[1]+'</p></div>').join('')+'</section>'+
+ '<section class="mt-5 border rounded-xl p-4"><h3 class="text-xl font-extrabold">'+(h?'स्वयं हल करें':'Practice Yourself')+'</h3><ol class="list-decimal pl-6 mt-3 space-y-2 leading-7">'+(h?['135 और 225 का HCF यूक्लिड एल्गोरिथ्म से ज्ञात करें।','96 और 404 का HCF तथा LCM अभाज्य गुणनखंडन से निकालें।','सिद्ध करें कि √3 अपरिमेय है।','बताएँ कि 77/210 का दशमलव प्रसार सांत होगा या असांत आवर्ती।','सिद्ध करें कि 5−√3 अपरिमेय है।','दो संख्याओं का HCF 12 और LCM 420 है। यदि एक संख्या 60 है, तो दूसरी ज्ञात करें।']:['Find HCF of 135 and 225 using Euclid’s algorithm.','Find HCF and LCM of 96 and 404 by prime factorisation.','Prove that √3 is irrational.','State whether 77/210 has a terminating or recurring decimal expansion.','Prove that 5−√3 is irrational.','HCF=12, LCM=420 and one number=60. Find the other.']).map(q=>'<li>'+q+'</li>').join('')+'</ol></section>'+
+ '<div class="mt-5 flex flex-wrap gap-2"><button id="goTopics" class="rounded-xl bg-indigo-700 text-white px-4 py-3 font-bold">'+(h?'टॉपिक-वाइज टेस्ट दें':'Take Topic-wise Tests')+'</button><button id="goWeekly" class="rounded-xl border px-4 py-3 font-bold">'+(h?'वीकली टेस्ट दें':'Take Weekly Test')+'</button></div>';
+ document.getElementById('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';lesson()};
+ document.getElementById('goTopics').onclick=()=>setView('topics');
+ document.getElementById('goWeekly').onclick=()=>setView('weekly');
+};
+render();
+</script>
+
 </body></html>

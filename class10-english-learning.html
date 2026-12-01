@@ -216,4 +216,38 @@ document.getElementById('en').addEventListener('click',()=>{language='en';docume
 <style id="sht-global-back-style">#sht-global-back{position:fixed;left:18px;bottom:22px;z-index:99999;width:48px;height:48px;border:0;border-radius:50%;background:#123b68;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}#sht-global-back:focus-visible{outline:3px solid #f5b942;outline-offset:3px}@media(max-width:600px){#sht-global-back{left:14px;bottom:16px;width:46px;height:46px}}</style>
 <button id="sht-global-back" type="button" aria-label="Go back one step" title="एक कदम पीछे जाएँ">‹</button>
 <script id="sht-global-back-script">(function(){var b=document.getElementById('sht-global-back');if(!b)return;b.addEventListener('click',function(){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back();return;}}catch(e){}if(history.length>1){history.back();}else{location.href='/smart-home-tuitions/';}});})();</script>
+
+<script id="sht-language-fix">
+(function(){
+  const hiBtn=document.getElementById('hi'), enBtn=document.getElementById('en');
+  const chapterHeading=document.querySelector('h2');
+  const note=document.querySelector('main > div.mt-5.p-4');
+  const chapterButtons=[...document.querySelectorAll('.chapter')];
+  function paintCards(lang){
+    chapterButtons.forEach((b)=>{
+      const i=Number(b.dataset.i), d=lessons[i];
+      if(!d)return;
+      const old=b.querySelector('span.text-sm');
+      const author=old?old.textContent.replace(/^(लेखक|कवि|Author|Poet):\\s*/,''):'';
+      const isPoem=i>=10&&i<=15;
+      b.innerHTML='<span class="text-xs font-bold text-indigo-600">'+(lang==='hi'?'अध्याय ':'CHAPTER ')+(i+1)+'</span><b class="block mt-1">'+esc(lang==='hi'?d[1]:d[0])+'</b><span class="text-sm text-slate-500">'+(lang==='hi'?(isPoem?'कवि: ':'लेखक: '):(isPoem?'Poet: ':'Author: '))+esc(author)+'</span>';
+      if(i===0){b.insertAdjacentHTML('beforeend','<span class="inline-block mt-2 rounded-full bg-emerald-50 text-emerald-800 px-2 py-1 text-xs font-bold">'+(lang==='hi'?'विस्तृत पाठ उपलब्ध':'Detailed lesson available')+'</span>');}
+    });
+  }
+  function paintPage(lang){
+    document.documentElement.lang=lang;
+    const h=document.querySelector('main section h1');
+    if(h) h.innerHTML=lang==='hi'?'कक्षा 10 <span class="text-indigo-200">अंग्रेज़ी</span>':'English <span class="text-indigo-200">अंग्रेज़ी</span>';
+    const p=document.querySelector('main section p.mt-3.max-w-3xl');
+    if(p)p.textContent=lang==='hi'?'गद्य, कविता, पूरक पाठ, व्याकरण और लेखन कौशल को सरल व्याख्या एवं अभ्यास के साथ पढ़ें।':'Literature, poetry, supplementary reader, grammar and writing skills with explanations and practice.';
+    const h2=document.querySelector('#chapters')?.previousElementSibling?.querySelector('h2');
+    if(h2)h2.textContent=lang==='hi'?'अध्याय सूची':'Chapter Library / अध्याय सूची';
+    if(note)note.innerHTML=lang==='hi'?'<b>पाठ्यक्रम नोट:</b> RBSE और CBSE की पुस्तक/पाठ-सूची सत्र के अनुसार अलग हो सकती है। परीक्षा से पहले 2026–27 के स्कूल syllabus से मिलान करें। ये मौलिक अध्ययन नोट्स हैं।':'<b>पाठ्यक्रम नोट:</b> RBSE and CBSE book/chapter lists may differ by session. Verify the 2026–27 syllabus issued by your school. These are original study notes.';
+    paintCards(lang);
+  }
+  hiBtn?.addEventListener('click',()=>paintPage('hi'));
+  enBtn?.addEventListener('click',()=>paintPage('en'));
+  paintPage('en');
+})();
+</script>
 </body></html>

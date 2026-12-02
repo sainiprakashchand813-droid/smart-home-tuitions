@@ -170,7 +170,7 @@
         <div class="relative z-20 max-w-4xl mx-auto w-full">  
             <span class="bg-indigo-600/80 border border-indigo-400 text-yellow-300 text-[10px] sm:text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block shadow lang-text"   
                   data-en="Rajasthan's Best Tuition Platform"   
-                  data-hi="राजस्थान का सबसे अच्छा ट्यूशन प्लेटफ़ॉर्म">राजस्थान का नं. 1 ट्यूशन प्लेटफॉर्म</span>  
+                  data-hi="राजस्थान का सबसे अच्छा ट्यूशन प्लेटफ़ॉर्म">राजस्थान का सबसे अच्छा ट्यूशन प्लेटफ़ॉर्म</span>  
               
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight break-words">  
                 <span class="lang-text" data-en="Best" data-hi="सर्वश्रेष्ठ">Best</span> <span class="text-orange-500 lang-text" data-en="Home Tuition" data-hi="होम ट्यूशन">Home Tuition</span> <span class="lang-text" data-en="in" data-hi="">in</span> <span class="text-sky-400 block sm:inline mt-1 sm:mt-0 lang-text" data-en="Jaipur" data-hi="जयपुर में">Jaipur</span>  
@@ -1117,6 +1117,8 @@
         // Initial setup on window load  
         window.onload = function() {  
             updateDynamicSubjects("Nursery / KG / Prep");  
+            const languageSelector = document.getElementById("lang-selector");
+            changeLanguage(languageSelector ? languageSelector.value : "hi");
         };  
     </script>  
 

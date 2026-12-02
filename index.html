@@ -173,7 +173,7 @@
                   data-hi="राजस्थान का सर्वश्रेष्ठ ट्यूशन प्लेटफॉर्म">राजस्थान का नं. 1 ट्यूशन प्लेटफॉर्म</span>  
               
             <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight break-words">  
-                <span class="lang-text" data-en="Best" data-hi="सर्वश्रेष्ठ">Best</span> <span class="text-orange-500 lang-text" data-en="Home Tuition" data-hi="होम ट्यूशन">Home Tuition</span> <span class="lang-text" data-en="in" data-hi="जयपुर में">in</span> <span class="text-sky-400 block sm:inline mt-1 sm:mt-0">Jaipur</span>  
+                <span class="lang-text" data-en="Best" data-hi="सर्वश्रेष्ठ">Best</span> <span class="text-orange-500 lang-text" data-en="Home Tuition" data-hi="होम ट्यूशन">Home Tuition</span> <span class="lang-text" data-en="in" data-hi="">in</span> <span class="text-sky-400 block sm:inline mt-1 sm:mt-0 lang-text" data-en="Jaipur" data-hi="जयपुर में">Jaipur</span>  
             </h1>  
               
             <p class="text-xs sm:text-base text-slate-200 mb-6 max-w-2xl mx-auto leading-relaxed lang-text"   
@@ -1108,7 +1108,7 @@
         function changeLanguage(lang) {  
             document.querySelectorAll('.lang-text').forEach(el => {  
                 const targetText = el.getAttribute('data-' + lang);  
-                if (targetText) {  
+                if (targetText !== null) {  
                     el.textContent = targetText;  
                 }  
             });  

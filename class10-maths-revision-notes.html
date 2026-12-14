@@ -1,29 +1,10 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Class 10 Maths Complete Lessons | Smart Home Tuitions</title>
+<title>Chapter Revision Notes Login | Smart Home Tuitions</title>
 <meta name="description" content="Class 10 Mathematics all 14 detailed NCERT-aligned lessons for RBSE and CBSE in Hindi and English, with explanations, formulas and solved examples.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://sainiprakashchand813-droid.github.io/smart-home-tuitions/class10-maths-revision-notes.html">
-<script src="https://cdn.tailwindcss.com">
-document.getElementById('registrationForm').addEventListener('submit',e=>{
- e.preventDefault();
- const name=document.getElementById('studentName').value.trim();
- const mobile=document.getElementById('mobile').value.replace(/\D/g,'');
- const classLevel=document.getElementById('studentClass').value;
- const status=document.getElementById('status');
- if(!name){status.textContent='कृपया विद्यार्थी का नाम लिखें।';return;}
- if(!/^[6-9]\d{9}$/.test(mobile)){status.textContent='कृपया सही 10 अंकों का मोबाइल नंबर लिखें।';return;}
- if(!classLevel){status.textContent='कृपया अपनी कक्षा चुनें।';return;}
- if(!document.getElementById('consent').checked){status.textContent='कृपया पुष्टि के लिए checkbox चुनें।';return;}
- document.getElementById('register').classList.add('hidden');
- document.getElementById('notesArea').classList.remove('hidden');
- document.getElementById('welcome').textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' की सामग्री खोलें। यह लॉगिन केवल इसी सत्र के लिए है; कोई डेटा सेव नहीं किया गया।';
- if(classLevel==='10'){selectSubject('math');showChapter(0);}
- else if(classLevel==='9'){document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.remove('hidden');document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';document.getElementById('subjectFrame').src='class9-maths-revision-notes.html?inside=session';}
- else if(classLevel==='1'){document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.add('hidden');document.getElementById('class1SubjectPanel').classList.remove('hidden');}
- else {document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.add('hidden');const notice=document.createElement('div');notice.className='rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950';notice.innerHTML='<h2 class="font-extrabold text-lg">कक्षा '+classLevel+' की सामग्री जल्द उपलब्ध होगी</h2><p class="mt-2 text-sm">इस पेज पर अभी कक्षा 1, 9 और 10 की सामग्री उपलब्ध है।</p>';document.getElementById('notesArea').appendChild(notice);}
- document.getElementById('notesArea').scrollIntoView({behavior:'smooth'});
-});
-</script><style>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
 body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border-left:4px solid #eab308;padding:12px;border-radius:10px;margin:12px 0}.formula{background:#eef2ff;border:1px solid #c7d2fe;color:#312e81;padding:12px;border-radius:12px;margin:10px 0;font-weight:700}.note-card{scroll-margin-top:100px}.chapter-btn[aria-current=true]{background:#312e81;color:white}
 </style></head>
 <body class="bg-slate-50 text-slate-800">
@@ -31,14 +12,15 @@ body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border
 <main class="max-w-6xl mx-auto px-4 py-7">
 <section class="rounded-3xl bg-gradient-to-br from-indigo-950 to-indigo-700 text-white p-6 md:p-9 mb-6"><p class="text-indigo-200 text-xs font-bold tracking-wider">CHAPTER REVISION NOTES</p><h1 class="text-3xl md:text-4xl font-extrabold mt-2">Class 10 Chapter Revision Notes</h1><p class="mt-3 text-indigo-100">Mathematics, Science, Social Science, English, Hindi और Sanskrit — सभी विषयों के लिए विषयवार अध्ययन सामग्री और रिवीजन नोट्स।</p><div class="flex flex-wrap gap-2 mt-4"><span class="bg-white/15 rounded-full px-3 py-1 text-xs">6 Subjects</span><span class="bg-white/15 rounded-full px-3 py-1 text-xs">Hindi + English terms</span><span class="bg-yellow-300 text-indigo-950 rounded-full px-3 py-1 text-xs font-bold">★ Important Highlighted</span></div></section>
 
-<section class="bg-white rounded-2xl shadow p-4 mb-5"><p class="font-bold text-emerald-900">📚 अध्ययन सामग्री — बिना रजिस्ट्रेशन के पढ़ें</p><p class="text-sm text-slate-600 mt-1">अपनी उपलब्ध कक्षा और विषय चुनें। अभी कोई विद्यार्थी डेटा सेव नहीं किया जाएगा।</p></section>
-<!-- Subject selection is shown only after the single student registration. -->
+<section class="bg-white rounded-2xl shadow p-4 mb-5"><p class="font-bold text-emerald-900">📚 Chapter Revision Notes — विद्यार्थी लॉगिन</p><p class="text-sm text-slate-600 mt-1">नाम, मोबाइल नंबर, कक्षा, विषय और पता भरकर लॉगिन करें। जानकारी किसी सर्वर या Supabase में सेव नहीं होगी।</p></section>
+<!-- Local-only login; no database storage. -->
 <section id="register" class="bg-white rounded-2xl shadow p-5 md:p-7 mb-6">
 <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 grid place-items-center font-black">01</div><div><h2 class="text-xl font-extrabold">विद्यार्थी लॉगिन</h2><p class="text-xs text-slate-500">नोट्स खोलने के लिए जानकारी भरें। आपकी जानकारी इस पेज पर सेव नहीं होगी।</p></div></div>
 <form id="registrationForm" class="grid md:grid-cols-2 gap-4">
 <label class="text-sm font-semibold md:col-span-2">विद्यार्थी का नाम<input id="studentName" required maxlength="60" class="mt-1 w-full border rounded-xl p-3" placeholder="अपना पूरा नाम"></label>
 <label class="text-sm font-semibold">मोबाइल नंबर<input id="mobile" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" class="mt-1 w-full border rounded-xl p-3" placeholder="10 अंकों का मोबाइल नंबर"></label>
 <label class="text-sm font-semibold">Board<select id="board" class="mt-1 w-full border rounded-xl p-3"><option>RBSE</option><option>CBSE</option><option>Other</option></select></label>
+<label class="text-sm font-semibold">विषय / Subject<select id="studentSubject" required class="mt-1 w-full border rounded-xl p-3"><option value="">अपना विषय चुनें</option><option value="math">Mathematics / गणित</option><option value="science">Science / विज्ञान</option><option value="sst">Social Science / सामाजिक विज्ञान</option><option value="english">English / अंग्रेज़ी</option><option value="hindi">Hindi / हिन्दी</option><option value="sanskrit">Sanskrit / संस्कृत</option></select></label>
 <label class="text-sm font-semibold">कक्षा / Class<select id="studentClass" required class="mt-1 w-full border rounded-xl p-3"><option value="">अपनी कक्षा चुनें</option><option value="1" >Class 1 / कक्षा 1</option><option value="2" >Class 2 / कक्षा 2</option><option value="3" >Class 3 / कक्षा 3</option><option value="4" >Class 4 / कक्षा 4</option><option value="5" >Class 5 / कक्षा 5</option><option value="6" >Class 6 / कक्षा 6</option><option value="7" >Class 7 / कक्षा 7</option><option value="8" >Class 8 / कक्षा 8</option><option value="9" >Class 9 / कक्षा 9</option><option value="10" selected>Class 10 / कक्षा 10</option><option value="11" >Class 11 / कक्षा 11</option><option value="12" >Class 12 / कक्षा 12</option></select></label>
 <label class="text-sm font-semibold">शहर<input id="city" required maxlength="80" class="mt-1 w-full border rounded-xl p-3" value="Jaipur" placeholder="शहर"></label>
 <label class="text-sm font-semibold">क्षेत्र / पता<input id="address" required maxlength="180" class="mt-1 w-full border rounded-xl p-3" placeholder="Area / locality"></label>
@@ -860,6 +842,30 @@ body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border
 </main>
 <footer class="text-center text-xs text-slate-500 py-7">© Smart Home Tuitions Jaipur · <a class="underline" href="study-material.html">Study Material</a></footer>
 <script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('registrationForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('studentName').value.trim();
+ const mobile=document.getElementById('mobile').value.replace(/\D/g,'');
+ const classLevel=document.getElementById('studentClass').value;
+ const subject=document.getElementById('studentSubject').value;
+ const status=document.getElementById('status');
+ if(!name){status.textContent='कृपया विद्यार्थी का नाम लिखें।';return;}
+ if(!/^[6-9]\d{9}$/.test(mobile)){status.textContent='कृपया सही 10 अंकों का मोबाइल नंबर लिखें।';return;}
+ if(!classLevel){status.textContent='कृपया अपनी कक्षा चुनें।';return;}
+ if(!subject){status.textContent='कृपया अपना विषय चुनें।';return;}
+ if(!document.getElementById('consent').checked){status.textContent='कृपया पुष्टि के लिए checkbox चुनें।';return;}
+ document.getElementById('register').classList.add('hidden');
+ document.getElementById('notesArea').classList.remove('hidden');
+ document.getElementById('welcome').textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' की सामग्री खोलें। यह लॉगिन केवल इसी सत्र के लिए है; कोई डेटा सेव नहीं किया गया।';
+ if(classLevel==='10'){selectSubject(subject);if(subject==='math')showChapter(0);}
+ else if(classLevel==='9' && subject==='math'){document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.remove('hidden');document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';document.getElementById('subjectFrame').src='class9-maths-revision-notes.html?inside=session';}
+ else if(classLevel==='1' && subject==='english'){document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.add('hidden');document.getElementById('class1SubjectPanel').classList.remove('hidden');}
+ else {document.querySelector('#notesArea > .bg-emerald-50').classList.add('hidden');document.getElementById('mathLessons').classList.add('hidden');document.getElementById('otherSubjectPanel').classList.add('hidden');const notice=document.createElement('div');notice.className='rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950';notice.innerHTML='<h2 class="font-extrabold text-lg">कक्षा '+classLevel+' की सामग्री जल्द उपलब्ध होगी</h2><p class="mt-2 text-sm">इस पेज पर अभी कक्षा 1, 9 और 10 की सामग्री उपलब्ध है।</p>';document.getElementById('notesArea').appendChild(notice);}
+ document.getElementById('notesArea').scrollIntoView({behavior:'smooth'});
+});
+
+});
 const subjectPages={science:["Science","class10-science-learning.html"],sst:["Social Science","class10-social-science-learning.html"],english:["English","class10-english-learning.html"],hindi:["Hindi","class10-hindi-learning.html"],sanskrit:["Sanskrit","class10-sanskrit-learning.html"]};
 const mathLessons=document.getElementById('mathLessons');
 const originalMathLessonsHTML=mathLessons.innerHTML;

@@ -846,48 +846,60 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('registrationForm').addEventListener('submit',e=>{
  e.preventDefault();
  const name=document.getElementById('studentName').value.trim();
- const mobile=document.getElementById('mobile').value.replace(/\D/g,'');
+ const mobile=document.getElementById('mobile').value.replace(/\\D/g,'');
  const classLevel=document.getElementById('studentClass').value;
  const subject=document.getElementById('studentSubject').value;
  const status=document.getElementById('status');
  if(!name){status.textContent='कृपया विद्यार्थी का नाम लिखें।';return;}
- if(!/^[6-9]\d{9}$/.test(mobile)){status.textContent='कृपया सही 10 अंकों का मोबाइल नंबर लिखें।';return;}
+ if(!/^[6-9]\\d{9}$/.test(mobile)){status.textContent='कृपया सही 10 अंकों का मोबाइल नंबर लिखें।';return;}
  if(!classLevel){status.textContent='कृपया अपनी कक्षा चुनें।';return;}
  if(!subject){status.textContent='कृपया अपना विषय चुनें।';return;}
  if(!document.getElementById('consent').checked){status.textContent='कृपया पुष्टि के लिए checkbox चुनें।';return;}
+
+ const notesArea=document.getElementById('notesArea');
+ const notice=document.getElementById('availabilityNotice');
+ if(notice)notice.remove();
  document.getElementById('register').classList.add('hidden');
- document.getElementById('notesArea').classList.remove('hidden');
- document.getElementById('welcome').textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' की सामग्री खोलें। यह लॉगिन केवल इसी सत्र के लिए है; कोई डेटा सेव नहीं किया गया।';
+ notesArea.classList.remove('hidden');
+ document.getElementById('welcome').textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' — '+subject+' की सामग्री खोल रहे हैं। आपका डेटा कहीं सेव नहीं किया गया।';
+
  const class10Panel=document.getElementById('class10SubjectPanel');
  const class1Panel=document.getElementById('class1SubjectPanel');
  const mathPanel=document.getElementById('mathLessons');
  const otherPanel=document.getElementById('otherSubjectPanel');
  const availabilityBanner=document.getElementById('class10AvailabilityBanner');
- // हर लॉगिन पर सभी दूसरी कक्षाओं के पैनल पहले छिपाएँ।
- class10Panel.classList.add('hidden');
- class1Panel.classList.add('hidden');
- mathPanel.classList.add('hidden');
- otherPanel.classList.add('hidden');
- availabilityBanner.classList.add('hidden');
+ [class10Panel,class1Panel,mathPanel,otherPanel,availabilityBanner].forEach(el=>el.classList.add('hidden'));
+
+ // केवल उन्हीं कक्षा-विषय संयोजनों को खोलें जिनकी वास्तविक सामग्री वेबसाइट पर मौजूद है।
+ if(classLevel==='1' && subject==='english'){
+   window.location.href='class1-english-mridang.html';
+   return;
+ }
+ if(classLevel==='9' && subject==='math'){
+   otherPanel.classList.remove('hidden');
+   document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';
+   const frame=document.getElementById('subjectFrame');
+   frame.classList.remove('hidden');
+   frame.src='class9-maths-revision-notes.html?inside=session&v=20261214routing';
+   otherPanel.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+ }
  if(classLevel==='10'){
    availabilityBanner.classList.remove('hidden');
    class10Panel.classList.remove('hidden');
    selectSubject(subject);
    if(subject==='math')showChapter(0);
- } else if(classLevel==='9' && subject==='math'){
-   otherPanel.classList.remove('hidden');
-   document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';
-   document.getElementById('subjectFrame').src='class9-maths-revision-notes.html?inside=session';
- } else if(classLevel==='1' && subject==='english'){
-   class1Panel.classList.remove('hidden');
- } else {
-   const notice=document.createElement('div');
-   notice.className='rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950';
-   notice.innerHTML='<h2 class="font-extrabold text-lg">कक्षा '+classLevel+' की सामग्री जल्द उपलब्ध होगी</h2><p class="mt-2 text-sm">इस पेज पर अभी कक्षा 1, 9 और 10 की सामग्री उपलब्ध है।</p>';
-   document.getElementById('notesArea').appendChild(notice);
+   notesArea.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
  }
- document.getElementById('notesArea').scrollIntoView({behavior:'smooth'});
-});
+
+ const noData=document.createElement('section');
+ noData.id='availabilityNotice';
+ noData.className='rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950';
+ noData.innerHTML='<h2 class="font-extrabold text-xl">No Data Available</h2><p class="mt-2 text-sm">कक्षा '+classLevel+' के '+subject+' विषय का Study Material अभी उपलब्ध नहीं है। कृपया बाद में फिर से देखें।</p>';
+ notesArea.appendChild(noData);
+ noData.scrollIntoView({behavior:'smooth',block:'center'});
+}););
 
 });
 const subjectPages={science:["Science","class10-science-learning.html"],sst:["Social Science","class10-social-science-learning.html"],english:["English","class10-english-learning.html"],hindi:["Hindi","class10-hindi-learning.html"],sanskrit:["Sanskrit","class10-sanskrit-learning.html"]};

@@ -876,6 +876,10 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
    window.location.replace(new URL('class1-english-mridang.html?from=revision-login&v=20261214b',window.location.href).href);
    return;
  }
+ if(classLevel==='1' && subject==='math'){
+   window.location.replace(new URL('class1-maths.html?from=revision-login&v=20261214c',window.location.href).href);
+   return;
+ }
  if(classLevel==='9' && subject==='math'){
    otherPanel.classList.remove('hidden');
    document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';

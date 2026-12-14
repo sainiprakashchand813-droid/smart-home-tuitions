@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 1 Maths - Interactive Lessons & Practice</title>
+<style>
+:root{--primary:#2563eb;--secondary:#10b981;--accent:#f59e0b;--bg:#f8fafc;--card:#fff;--text:#1e293b}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:#fff;padding:1.5rem 1rem;text-align:center}
+header h1{margin:0;font-size:1.8rem}header p{margin:.5rem 0 0;opacity:.9}
+.nav-container{display:flex;overflow-x:auto;background:#e2e8f0;padding:.5rem;gap:.5rem;position:sticky;top:0;z-index:100}
+.tab-btn{background:#fff;border:0;padding:.6rem 1rem;border-radius:20px;cursor:pointer;font-weight:600;white-space:nowrap;color:var(--text)}
+.tab-btn.active{background:var(--primary);color:#fff}
+main{max-width:900px;margin:1.5rem auto;padding:0 1rem}
+.lesson-section{display:none;animation:fadeIn .3s}.lesson-section.active{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.card{background:var(--card);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 4px 6px -1px #0000001a}
+h2{color:var(--primary);margin-top:0;border-bottom:2px solid #e2e8f0;padding-bottom:.5rem}h3{color:#334155}
+.concept-box{background:#eff6ff;border-left:4px solid var(--primary);padding:1rem;border-radius:0 8px 8px 0;margin-bottom:1rem}
+.question-item{margin-bottom:1.2rem;padding:1rem;border:1px solid #e2e8f0;border-radius:8px}
+.options{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.opt-btn{padding:.5rem 1rem;border:2px solid #cbd5e1;background:#fff;border-radius:8px;cursor:pointer;font-size:1rem}
+.opt-btn.correct{background:#dcfce7;border-color:var(--secondary);color:#166534;font-weight:bold}
+.opt-btn.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+input[type=number],input[type=text]{padding:.5rem;border:2px solid #cbd5e1;border-radius:6px;width:80px;font-size:1rem;text-align:center}
+.check-btn{background:var(--secondary);color:#fff;border:0;padding:.5rem 1rem;border-radius:6px;cursor:pointer;font-weight:bold;margin-left:.5rem}
+.feedback{margin-left:.5rem;font-weight:bold}
+.ten-frame{display:grid;grid-template-columns:repeat(5,30px);gap:4px;margin:10px 0}
+.cell{width:30px;height:30px;border:2px solid #94a3b8;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.dot{width:20px;height:20px;background:#ef4444;border-radius:50%}
+.back-link{display:inline-block;margin:12px 16px;color:#1d4ed8;text-decoration:none;font-weight:600}
+footer{text-align:center;padding:2rem;color:#64748b;font-size:.9rem}
+@media(max-width:600px){header h1{font-size:1.35rem}.card{padding:1rem}.opt-btn{font-size:.92rem}}
+</style>
+</head>
+<body>
+<a class="back-link" href="class10-maths-revision-notes.html">← Back to Student Login</a>
+<header><h1>Class 1 Mathematics - Joyful Learning</h1><p>Lesson-wise Concepts, Interactive Practice & Activities</p></header>
+<div class="nav-container" id="navTabs">
+<button class="tab-btn active" onclick="openLesson('ch1',this)">Lesson 1: Positions & Sorting</button>
+<button class="tab-btn" onclick="openLesson('ch2',this)">Lesson 2: Shapes (Long & Round)</button>
+<button class="tab-btn" onclick="openLesson('ch4',this)">Lesson 4: Making 10 & Counting</button>
+<button class="tab-btn" onclick="openLesson('ch5',this)">Lesson 5: Basic Add & Subtract</button>
+<button class="tab-btn" onclick="openLesson('ch6',this)">Lesson 6: Numbers up to 20</button>
+<button class="tab-btn" onclick="openLesson('ch7',this)">Lesson 7: Measurement</button>
+<button class="tab-btn" onclick="openLesson('ch8',this)">Lesson 8: Numbers 21 to 100</button>
+<button class="tab-btn" onclick="openLesson('ch9',this)">Lesson 9: Patterns</button>
+<button class="tab-btn" onclick="openLesson('ch10',this)">Lesson 10: Time & Seasons</button>
+</div>
+<main>
+<section id="ch1" class="lesson-section active"><div class="card"><h2>Lesson 1: Spatial Understanding & Sorting</h2><div class="concept-box"><strong>Key Concepts:</strong> Inside / Outside, On / Under, Above / Below, Top / Bottom, Before / After, and Sorting objects by colour or shape.</div><h3>Practice Questions</h3>
+<div class="question-item"><p>1. Where do we throw waste paper?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,true)">Inside the dustbin</button><button class="opt-btn" onclick="checkMCQ(this,false)">Outside the dustbin</button></div></div>
+<div class="question-item"><p>2. Look at the Indian National Flag (Tiranga). Where is the saffron colour?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,true)">At the top</button><button class="opt-btn" onclick="checkMCQ(this,false)">At the bottom</button><button class="opt-btn" onclick="checkMCQ(this,false)">In the middle</button></div></div>
+<div class="question-item"><p>3. In a train, the engine is in front. Where are the passenger coaches?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">Before the engine</button><button class="opt-btn" onclick="checkMCQ(this,true)">After the engine</button></div></div>
+<div class="concept-box"><strong>Home Activity:</strong> Take a bowl of mixed buttons or pulses (rajma, chana) and sort them into separate groups by colour and size.</div></div></section>
+<section id="ch2" class="lesson-section"><div class="card"><h2>Lesson 2: What is Long? What is Round?</h2><div class="concept-box"><strong>Key Concepts:</strong> Identifying long and round shapes; understanding objects that <strong>Roll</strong> (round/curved surfaces), <strong>Slide</strong> (flat surfaces), or do <strong>Both</strong> (like a coin or bottle).</div>
+<div class="question-item"><p>1. Which of these objects has a shape similar to a football?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,true)">Watermelon</button><button class="opt-btn" onclick="checkMCQ(this,false)">Pencil Box</button><button class="opt-btn" onclick="checkMCQ(this,false)">Birthday Cap</button></div></div>
+<div class="question-item"><p>2. How does a flat notebook move on a smooth table?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">It rolls</button><button class="opt-btn" onclick="checkMCQ(this,true)">It slides</button></div></div>
+<div class="question-item"><p>3. Which object can BOTH roll and slide?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">Orange</button><button class="opt-btn" onclick="checkMCQ(this,true)">Water Bottle</button><button class="opt-btn" onclick="checkMCQ(this,false)">Matchbox</button></div></div></div></section>
+<section id="ch4" class="lesson-section"><div class="card"><h2>Lesson 4: Zero & Making 10 (Numbers up to 20)</h2><div class="concept-box"><strong>Key Concepts:</strong> Concept of <strong>Zero (0)</strong> (nothing left), Number pairs that make 5 and 10, and counting numbers from 11 to 20 using groups of ten.</div><h3>Interactive Ten-Frame</h3><p>Look at the red dots below. How many MORE dots are needed to make <strong>10</strong>?</p><div class="ten-frame"><div class="cell"><div class="dot"></div></div><div class="cell"><div class="dot"></div></div><div class="cell"><div class="dot"></div></div><div class="cell"><div class="dot"></div></div><div class="cell"><div class="dot"></div></div><div class="cell"><div class="dot"></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div><input type="number" id="q4_1" placeholder="?"><button class="check-btn" onclick="checkInput('q4_1',4)">Check</button><span class="feedback" id="fb_q4_1"></span>
+<div class="question-item"><p>2. How many suns can you see in the sky at night?</p><input type="number" id="q4_2" placeholder="?"><button class="check-btn" onclick="checkInput('q4_2',0)">Check</button><span class="feedback" id="fb_q4_2"></span></div>
+<div class="question-item"><p>3. 10 and 6 more makes which number?</p><input type="number" id="q4_3" placeholder="?"><button class="check-btn" onclick="checkInput('q4_3',16)">Check</button><span class="feedback" id="fb_q4_3"></span></div></div></section>
+<section id="ch5" class="lesson-section"><div class="card"><h2>Lesson 5: Addition & Subtraction (Up to 10)</h2><div class="concept-box"><strong>Key Concepts:</strong> Combining groups (Addition +), taking away / finding how many left (Subtraction -), and jumping forward/backward on a number strip.</div>
+<div class="question-item"><p>1. 4 birds and 3 birds altogether make how many birds? (4 + 3 = ?)</p><input type="number" id="q5_1"><button class="check-btn" onclick="checkInput('q5_1',7)">Check</button><span class="feedback" id="fb_q5_1"></span></div>
+<div class="question-item"><p>2. There were 8 butterflies on a flower. 5 flew away. How many are left? (8 - 5 = ?)</p><input type="number" id="q5_2"><button class="check-btn" onclick="checkInput('q5_2',3)">Check</button><span class="feedback" id="fb_q5_2"></span></div>
+<div class="question-item"><p>3. Jump 3 steps back from 9 on a number line. Where do you reach? (9 - 3 = ?)</p><input type="number" id="q5_3"><button class="check-btn" onclick="checkInput('q5_3',6)">Check</button><span class="feedback" id="fb_q5_3"></span></div></div></section>
+<section id="ch6" class="lesson-section"><div class="card"><h2>Lesson 6: Addition & Subtraction (Up to 20)</h2><div class="concept-box"><strong>Key Concepts:</strong> Adding numbers by making a group of 10 (e.g., 12 + 6 = 10 + 2 + 6 = 18) and two-step word problems.</div>
+<div class="question-item"><p>1. 9 carrots in one basket and 4 carrots in another. Total carrots = ?</p><input type="number" id="q6_1"><button class="check-btn" onclick="checkInput('q6_1',13)">Check</button><span class="feedback" id="fb_q6_1"></span></div>
+<div class="question-item"><p>2. Solve: 15 - 9 = ?</p><input type="number" id="q6_2"><button class="check-btn" onclick="checkInput('q6_2',6)">Check</button><span class="feedback" id="fb_q6_2"></span></div>
+<div class="question-item"><p>3. A school bus has 18 seats. 9 children are sitting. How many empty seats are left?</p><input type="number" id="q6_3"><button class="check-btn" onclick="checkInput('q6_3',9)">Check</button><span class="feedback" id="fb_q6_3"></span></div></div></section>
+<section id="ch7" class="lesson-section"><div class="card"><h2>Lesson 7: Measurement (Length, Weight & Capacity)</h2><div class="concept-box"><strong>Key Concepts:</strong> Tallest / Shortest, Thickest / Thinnest, measuring using non-standard units (Handspan, Fingers, Footspan), Heavier / Lighter, and More / Less water capacity.</div>
+<div class="question-item"><p>1. What will you use to measure the length of a small eraser?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,true)">Fingers</button><button class="opt-btn" onclick="checkMCQ(this,false)">Footspan</button></div></div>
+<div class="question-item"><p>2. Which one is heavier?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">An empty basket</button><button class="opt-btn" onclick="checkMCQ(this,true)">A basket full of vegetables</button></div></div>
+<div class="question-item"><p>3. How much water is best to save water while brushing teeth?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,true)">A mug full of water</button><button class="opt-btn" onclick="checkMCQ(this,false)">A big bucket full of water</button></div></div></div></section>
+<section id="ch8" class="lesson-section"><div class="card"><h2>Lesson 8: Fun with Numbers (21 to 100)</h2><div class="concept-box"><strong>Key Concepts:</strong> Counting in tens and ones up to 100 (e.g., 3 bundles of 10 sticks and 4 loose sticks = 34).</div>
+<div class="question-item"><p>1. 4 bundles of ten sticks and 7 single sticks make which number?</p><input type="number" id="q8_1"><button class="check-btn" onclick="checkInput('q8_1',47)">Check</button><span class="feedback" id="fb_q8_1"></span></div>
+<div class="question-item"><p>2. What number comes right after 69?</p><input type="number" id="q8_2"><button class="check-btn" onclick="checkInput('q8_2',70)">Check</button><span class="feedback" id="fb_q8_2"></span></div>
+<div class="question-item"><p>3. Complete the sequence: 88, 89, ____, 91</p><input type="number" id="q8_3"><button class="check-btn" onclick="checkInput('q8_3',90)">Check</button><span class="feedback" id="fb_q8_3"></span></div></div></section>
+<section id="ch9" class="lesson-section"><div class="card"><h2>Lesson 9: Utsav & Patterns</h2><div class="concept-box"><strong>Key Concepts:</strong> Recognizing and extending repeating patterns in shapes, colours, rangoli/kolam designs, and numbers.</div>
+<div class="question-item"><p>1. Complete the number pattern: 5, 10, 15, ____, 25</p><input type="number" id="q9_1"><button class="check-btn" onclick="checkInput('q9_1',20)">Check</button><span class="feedback" id="fb_q9_1"></span></div>
+<div class="question-item"><p>2. Complete the pattern: 11, 22, 33, ____, 55</p><input type="number" id="q9_2"><button class="check-btn" onclick="checkInput('q9_2',44)">Check</button><span class="feedback" id="fb_q9_2"></span></div>
+<div class="question-item"><p>3. What comes next in: ⭐ 🌙 ⭐ 🌙 ⭐ ____ ?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">⭐</button><button class="opt-btn" onclick="checkMCQ(this,true)">🌙</button></div></div></div></section>
+<section id="ch10" class="lesson-section"><div class="card"><h2>Lesson 10: How do I Spend my Day? (Time & Seasons)</h2><div class="concept-box"><strong>Key Concepts:</strong> Daily routine (Morning, Afternoon, Evening, Night), comparing duration (activities taking longer/shorter time), and the 4 Seasons (Summer, Monsoon, Winter, Spring).</div>
+<div class="question-item"><p>1. When do we see the moon and stars in the sky?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">Morning</button><button class="opt-btn" onclick="checkMCQ(this,false)">Afternoon</button><button class="opt-btn" onclick="checkMCQ(this,true)">Night</button></div></div>
+<div class="question-item"><p>2. Which activity takes a LONGER time?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">Filling a small water bottle</button><button class="opt-btn" onclick="checkMCQ(this,true)">Filling a big rooftop water tank</button></div></div>
+<div class="question-item"><p>3. In which season do we use umbrellas and raincoats?</p><div class="options"><button class="opt-btn" onclick="checkMCQ(this,false)">Summer</button><button class="opt-btn" onclick="checkMCQ(this,true)">Monsoon</button><button class="opt-btn" onclick="checkMCQ(this,false)">Winter</button></div></div></div></section>
+</main>
+<footer><p>Interactive Learning Module • Designed for Primary Students</p></footer>
+<script>
+function openLesson(id,btn){document.querySelectorAll('.lesson-section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+function checkMCQ(btn,correct){const parent=btn.parentElement;parent.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('correct','wrong'));btn.classList.add(correct?'correct':'wrong');}
+function checkInput(id,answer){const val=parseInt(document.getElementById(id).value,10);const fb=document.getElementById('fb_'+id);if(val===answer){fb.textContent='✔ Correct!';fb.style.color='#10b981';}else{fb.textContent='✘ Try again';fb.style.color='#ef4444';}}
+</script>
+</body></html>

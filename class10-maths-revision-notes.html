@@ -29,8 +29,8 @@ body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border
 <button id="registerBtn" class="md:col-span-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl py-3 font-bold">लॉगिन करें और Revision Notes खोलें →</button>
 </form></section>
 <section id="notesArea" class="hidden">
-<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-5">
-<div id="class1SubjectPanel" class="hidden bg-white rounded-2xl shadow p-5 mb-5"><h2 class="text-xl font-extrabold">Class 1 — Select Subject / विषय चुनें</h2><p class="text-sm text-slate-500 mt-1">NCERT Mridang · English</p><button id="openClass1English" type="button" class="mt-4 w-full sm:w-auto rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white px-6 py-4 font-bold text-left">📖 English — Mridang <span class="block text-xs font-normal mt-1">9 Lessons · NCERT</span></button></div><p class="font-bold text-emerald-900">✓ सामग्री उपलब्ध है</p></div>
+<div id="class10AvailabilityBanner" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-5"><p class="font-bold text-emerald-900">✓ कक्षा 10 की सामग्री उपलब्ध है</p></div>
+<div id="class1SubjectPanel" class="hidden bg-white rounded-2xl shadow p-5 mb-5"><h2 class="text-xl font-extrabold">Class 1 — Select Subject / विषय चुनें</h2><p class="text-sm text-slate-500 mt-1">NCERT Mridang · English</p><button id="openClass1English" type="button" class="mt-4 w-full sm:w-auto rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white px-6 py-4 font-bold text-left">📖 English — Mridang <span class="block text-xs font-normal mt-1">9 Lessons · NCERT</span></button></div>
 <div id="class10SubjectPanel" class="bg-white rounded-2xl shadow p-4 mb-5">
 <h2 class="text-xl font-extrabold mb-3">Class 10 — अपना विषय चुनें / Select Subject</h2>
 <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -862,7 +862,7 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
  const class1Panel=document.getElementById('class1SubjectPanel');
  const mathPanel=document.getElementById('mathLessons');
  const otherPanel=document.getElementById('otherSubjectPanel');
- const availabilityBanner=document.querySelector('#notesArea > .bg-emerald-50');
+ const availabilityBanner=document.getElementById('class10AvailabilityBanner');
  // हर लॉगिन पर सभी दूसरी कक्षाओं के पैनल पहले छिपाएँ।
  class10Panel.classList.add('hidden');
  class1Panel.classList.add('hidden');

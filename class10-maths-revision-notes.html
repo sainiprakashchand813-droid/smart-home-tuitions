@@ -861,7 +861,8 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
  if(notice)notice.remove();
  document.getElementById('register').classList.add('hidden');
  notesArea.classList.remove('hidden');
- document.getElementById('welcome').textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' — '+subject+' की सामग्री खोल रहे हैं। आपका डेटा कहीं सेव नहीं किया गया।';
+ const welcome=document.getElementById('welcome');
+ if(welcome)welcome.textContent='स्वागत है, '+name+'! कक्षा '+classLevel+' — '+subject+' की सामग्री खोल रहे हैं। आपका डेटा कहीं सेव नहीं किया गया।';
 
  const class10Panel=document.getElementById('class10SubjectPanel');
  const class1Panel=document.getElementById('class1SubjectPanel');

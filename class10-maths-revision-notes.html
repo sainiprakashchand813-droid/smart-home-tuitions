@@ -846,7 +846,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.getElementById('registrationForm').addEventListener('submit',e=>{
  e.preventDefault();
  const name=document.getElementById('studentName').value.trim();
- const mobile=document.getElementById('mobile').value.replace(/\\D/g,'');
+ const mobile=document.getElementById('mobile').value.replace(/\D/g,'');
  const classLevel=document.getElementById('studentClass').value;
  const subject=document.getElementById('studentSubject').value;
  const status=document.getElementById('status');
@@ -899,7 +899,7 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
  noData.innerHTML='<h2 class="font-extrabold text-xl">No Data Available</h2><p class="mt-2 text-sm">कक्षा '+classLevel+' के '+subject+' विषय का Study Material अभी उपलब्ध नहीं है। कृपया बाद में फिर से देखें।</p>';
  notesArea.appendChild(noData);
  noData.scrollIntoView({behavior:'smooth',block:'center'});
-}););
+});
 
 });
 const subjectPages={science:["Science","class10-science-learning.html"],sst:["Social Science","class10-social-science-learning.html"],english:["English","class10-english-learning.html"],hindi:["Hindi","class10-hindi-learning.html"],sanskrit:["Sanskrit","class10-sanskrit-learning.html"]};

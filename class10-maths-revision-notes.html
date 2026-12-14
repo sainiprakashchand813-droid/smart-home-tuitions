@@ -21,7 +21,7 @@ body{font-family:system-ui,Arial,sans-serif}.important{background:#fff7cc;border
 <label class="text-sm font-semibold">मोबाइल नंबर<input id="mobile" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" class="mt-1 w-full border rounded-xl p-3" placeholder="10 अंकों का मोबाइल नंबर"></label>
 <label class="text-sm font-semibold">Board<select id="board" class="mt-1 w-full border rounded-xl p-3"><option>RBSE</option><option>CBSE</option><option>Other</option></select></label>
 <label class="text-sm font-semibold">विषय / Subject<select id="studentSubject" required class="mt-1 w-full border rounded-xl p-3"><option value="">अपना विषय चुनें</option><option value="math">Mathematics / गणित</option><option value="science">Science / विज्ञान</option><option value="sst">Social Science / सामाजिक विज्ञान</option><option value="english">English / अंग्रेज़ी</option><option value="hindi">Hindi / हिन्दी</option><option value="sanskrit">Sanskrit / संस्कृत</option></select></label>
-<label class="text-sm font-semibold">कक्षा / Class<select id="studentClass" required class="mt-1 w-full border rounded-xl p-3"><option value="">अपनी कक्षा चुनें</option><option value="1" >Class 1 / कक्षा 1</option><option value="2" >Class 2 / कक्षा 2</option><option value="3" >Class 3 / कक्षा 3</option><option value="4" >Class 4 / कक्षा 4</option><option value="5" >Class 5 / कक्षा 5</option><option value="6" >Class 6 / कक्षा 6</option><option value="7" >Class 7 / कक्षा 7</option><option value="8" >Class 8 / कक्षा 8</option><option value="9" >Class 9 / कक्षा 9</option><option value="10" selected>Class 10 / कक्षा 10</option><option value="11" >Class 11 / कक्षा 11</option><option value="12" >Class 12 / कक्षा 12</option></select></label>
+<label class="text-sm font-semibold">कक्षा / Class<select id="studentClass" required class="mt-1 w-full border rounded-xl p-3"><option value="">अपनी कक्षा चुनें</option><option value="1" >Class 1 / कक्षा 1</option><option value="2" >Class 2 / कक्षा 2</option><option value="3" >Class 3 / कक्षा 3</option><option value="4" >Class 4 / कक्षा 4</option><option value="5" >Class 5 / कक्षा 5</option><option value="6" >Class 6 / कक्षा 6</option><option value="7" >Class 7 / कक्षा 7</option><option value="8" >Class 8 / कक्षा 8</option><option value="9" >Class 9 / कक्षा 9</option><option value="10">Class 10 / कक्षा 10</option><option value="11" >Class 11 / कक्षा 11</option><option value="12" >Class 12 / कक्षा 12</option></select></label>
 <label class="text-sm font-semibold">शहर<input id="city" required maxlength="80" class="mt-1 w-full border rounded-xl p-3" value="Jaipur" placeholder="शहर"></label>
 <label class="text-sm font-semibold">क्षेत्र / पता<input id="address" required maxlength="180" class="mt-1 w-full border rounded-xl p-3" placeholder="Area / locality"></label>
 <label class="md:col-span-2 flex gap-2 items-start text-xs text-slate-600"><input id="consent" type="checkbox" required class="mt-1"><span>मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है। यह जानकारी किसी सर्वर या डेटाबेस में सेव नहीं होगी।</span></label>
@@ -872,7 +872,7 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
 
  // केवल उन्हीं कक्षा-विषय संयोजनों को खोलें जिनकी वास्तविक सामग्री वेबसाइट पर मौजूद है।
  if(classLevel==='1' && subject==='english'){
-   window.location.href='class1-english-mridang.html';
+   window.location.replace(new URL('class1-english-mridang.html?from=revision-login&v=20261214b',window.location.href).href);
    return;
  }
  if(classLevel==='9' && subject==='math'){

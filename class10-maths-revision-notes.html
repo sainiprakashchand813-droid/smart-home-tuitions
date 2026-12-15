@@ -881,12 +881,7 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
    return;
  }
  if(classLevel==='8' && subject==='math'){
-   otherPanel.classList.remove('hidden');
-   document.getElementById('otherSubjectTitle').textContent='Class 8 — Mathematics / गणित';
-   const frame=document.getElementById('subjectFrame');
-   frame.classList.remove('hidden');
-   frame.src='class8-maths-revision-notes.html?inside=session&v=20261215a';
-   otherPanel.scrollIntoView({behavior:'smooth',block:'start'});
+   window.location.href=new URL('class8-maths-revision-notes.html?inside=session&v=20261215b',window.location.href).href;
    return;
  }
  if(classLevel==='9' && subject==='math'){

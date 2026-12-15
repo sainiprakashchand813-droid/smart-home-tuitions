@@ -48,6 +48,7 @@
 <footer class="mt-10 bg-slate-950 text-slate-300"><div class="max-w-6xl mx-auto px-4 py-6 text-sm">© 2026 Smart Home Tuitions Jaipur · <a class="underline" href="study-material.html">Study Material</a></div></footer>
 <button id="sht-global-back" type="button" aria-label="Go back" title="एक कदम पीछे जाएँ" class="fixed left-4 bottom-4 z-50 w-12 h-12 rounded-full bg-indigo-950 text-white text-3xl shadow-lg">‹</button>
 <script>
+if(new URLSearchParams(location.search).get('inside')==='session'){document.getElementById('loginPanel').classList.add('hidden');document.getElementById('notesArea').classList.remove('hidden');}
 document.getElementById('studentForm').addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;document.getElementById('loginPanel').classList.add('hidden');document.getElementById('notesArea').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('sht-global-back').addEventListener('click',function(){if(history.length>1)history.back();else location.href='study-material.html';});
 </script></body></html>

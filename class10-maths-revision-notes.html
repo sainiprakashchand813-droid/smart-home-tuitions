@@ -880,6 +880,15 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
    window.location.replace(new URL('class1-maths.html?from=revision-login&v=20261214c',window.location.href).href);
    return;
  }
+ if(classLevel==='8' && subject==='math'){
+   otherPanel.classList.remove('hidden');
+   document.getElementById('otherSubjectTitle').textContent='Class 8 — Mathematics / गणित';
+   const frame=document.getElementById('subjectFrame');
+   frame.classList.remove('hidden');
+   frame.src='class8-maths-revision-notes.html?inside=session&v=20261215a';
+   otherPanel.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+ }
  if(classLevel==='9' && subject==='math'){
    otherPanel.classList.remove('hidden');
    document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';

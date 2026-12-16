@@ -8,7 +8,7 @@
 <body class="bg-slate-50 text-slate-800">
 <header class="bg-indigo-950 text-white px-4 py-5"><div class="max-w-5xl mx-auto flex justify-between gap-3"><a href="./" class="font-bold">🎓 Smart Home Tuitions</a><a href="class10-maths-revision-notes.html" class="underline text-sm">Chapter Revision Notes</a></div></header>
 <main class="max-w-5xl mx-auto px-4 py-7">
-<section id="loginPanel" class="hidden bg-white rounded-2xl shadow p-5 md:p-7 mb-6">
+<section id="loginPanel" class="bg-white rounded-2xl shadow p-5 md:p-7 mb-6">
 <p class="text-xs font-bold text-indigo-600">CHAPTER REVISION NOTES · CLASS 5 HINDI</p><h1 class="text-2xl font-extrabold mt-2">विद्यार्थी लॉगिन / Student Login</h1><p class="text-sm text-slate-600 mt-2">अपना विवरण भरकर कक्षा 5 हिंदी की अध्ययन सामग्री खोलें। यह जानकारी इस पेज पर सेव नहीं की जाती।</p>
 <form id="studentForm" class="grid sm:grid-cols-2 gap-4 mt-5">
 <label class="text-sm font-semibold">विद्यार्थी का नाम<input id="studentName" required maxlength="80" class="mt-1 w-full border rounded-xl p-3" placeholder="अपना नाम लिखें"></label>
@@ -18,7 +18,7 @@
 <label class="sm:col-span-2 text-sm font-semibold">पता / क्षेत्र<input id="address" required maxlength="180" class="mt-1 w-full border rounded-xl p-3" placeholder="क्षेत्र, जयपुर"></label>
 <label class="sm:col-span-2 flex gap-2 items-start text-xs text-slate-600"><input id="consent" type="checkbox" required class="mt-1"><span>मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है।</span></label>
 <button class="sm:col-span-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl p-3 font-bold" type="submit">अध्ययन सामग्री खोलें</button></form></section>
-<section id="notesArea">
+<section id="notesArea" class="hidden">
 <div class="rounded-2xl bg-gradient-to-r from-indigo-950 to-indigo-700 text-white p-5 mb-6"><p class="text-xs text-indigo-200 font-bold">वीणा · कक्षा 5 · हिंदी</p><h1 class="text-3xl font-extrabold mt-2">पाठ 1 : किरन</h1><p class="mt-2 text-indigo-100">कविता · निरंकार देव 'सेवक' · संपूर्ण रिवीजन नोट्स</p><p id="welcome" class="text-sm mt-3"></p></div>
 <nav id="lessonPicker" class="bg-white rounded-2xl shadow p-4 mb-6"><h2 class="font-extrabold text-lg mb-3">पाठ चुनें / Select Lesson</h2><div class="flex flex-wrap gap-2"><button type="button" class="lesson-tab px-4 py-2 rounded-xl bg-indigo-700 text-white font-bold" data-lesson="lesson1">पाठ 1 – किरन</button></div></nav>
 <article id="lesson1" class="lesson-section bg-white rounded-2xl shadow p-5 md:p-7">
@@ -54,7 +54,7 @@
 <button id="sht-global-back" type="button" aria-label="Go back" class="fixed left-4 bottom-4 z-50 w-12 h-12 rounded-full bg-indigo-950 text-white text-3xl shadow-lg">‹</button>
 <script>
 (function(){const form=document.getElementById('studentForm');const login=document.getElementById('loginPanel');const notes=document.getElementById('notesArea');function show(){login.classList.add('hidden');notes.classList.remove('hidden');}
-const lessonTabs=document.querySelectorAll('.lesson-tab');lessonTabs.forEach(function(tab){tab.addEventListener('click',function(){const target=tab.dataset.lesson;document.getElementById('lesson1').classList.toggle('hidden',target!=='lesson1');lessonTabs.forEach(function(t){t.classList.toggle('bg-indigo-700',t===tab);t.classList.toggle('text-white',t===tab);t.classList.toggle('bg-slate-100',t!==tab);t.classList.toggle('text-indigo-900',t!==tab);});window.scrollTo({top:document.getElementById('lessonPicker').offsetTop-12,behavior:'smooth'});});});
+const lessonTabs=document.querySelectorAll('.lesson-tab');lessonTabs.forEach(function(tab){tab.addEventListener('click',function(){const target=tab.dataset.lesson;document.querySelectorAll('.lesson-section').forEach(function(section){section.classList.toggle('hidden',section.id!==target);});lessonTabs.forEach(function(t){t.classList.toggle('bg-indigo-700',t===tab);t.classList.toggle('text-white',t===tab);t.classList.toggle('bg-slate-100',t!==tab);t.classList.toggle('text-indigo-900',t!==tab);});window.scrollTo({top:document.getElementById('lessonPicker').offsetTop-12,behavior:'smooth'});});});
 if(new URLSearchParams(location.search).get('inside')==='session')show();
 form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;document.getElementById('welcome').textContent='नमस्ते, '+document.getElementById('studentName').value+'! आपकी जानकारी सेव नहीं की जाती।';show();window.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('sht-global-back').addEventListener('click',function(){if(history.length>1)history.back();else location.href='class10-maths-revision-notes.html';});

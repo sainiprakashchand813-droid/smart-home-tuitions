@@ -20,7 +20,8 @@
 <button class="sm:col-span-2 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl p-3 font-bold" type="submit">Open Study Material</button></form></section>
 <section id="notesArea" class="hidden">
 <div class="rounded-2xl bg-gradient-to-r from-indigo-950 to-indigo-700 text-white p-5 mb-6"><p class="text-xs text-indigo-200 font-bold">SANTOOR · GRADE 5 · REPRINT 2026–27</p><h1 class="text-3xl font-extrabold mt-2">Unit 1: Let's Have Fun</h1><p class="mt-2 text-indigo-100">Lessons 1 &amp; 2 · Papa's Spectacles and Gone with the Scooter</p><p id="welcome" class="text-sm mt-3"></p></div>
-<article class="lesson-section bg-white rounded-2xl shadow p-5 md:p-7">
+<nav id="lessonPicker" class="bg-white rounded-2xl shadow p-4 mb-6"><h2 class="font-extrabold text-lg mb-3">Select Lesson / पाठ चुनें</h2><div class="flex flex-wrap gap-2"><button type="button" class="lesson-tab px-4 py-2 rounded-xl bg-indigo-700 text-white font-bold" data-lesson="lesson1">Lesson 1</button><button type="button" class="lesson-tab px-4 py-2 rounded-xl bg-slate-100 text-indigo-900 font-bold" data-lesson="lesson2">Lesson 2</button><button type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-400 font-bold" disabled title="Add Lesson 3 content first">Lesson 3 · Coming soon</button></div></nav>
+<article id="lesson1" class="lesson-section bg-white rounded-2xl shadow p-5 md:p-7">
 <h2 class="text-2xl font-extrabold">Papa's Spectacles</h2><p class="text-sm text-slate-500 mt-1">Santoor · Grade 5 · Unit 1: Let's Have Fun · Complete Revision Notes</p>
 <h3>1. Summary</h3>
 <p>Papa loses his only pair of spectacles and looks inside his pockets, under his chair, and near the window. Without them, he cannot read the newspaper, watch TV, or cut vegetables. Finally, the child goes close and tells him that the spectacles are right there on his head.</p>
@@ -40,7 +41,7 @@
 <div class="important mt-6"><b>★ Quick Revision:</b> Revise the poem summary, word meanings, ascending order, “a pair of” phrases, correct spellings, prepositions, opposites and the question answers.</div>
 <p class="text-xs text-slate-500 mt-6 border-t pt-4">Source: Santoor, Grade 5, Unit 1, “Papa's Spectacles” — revised study material prepared from the content provided.</p>
 </article>
-<article class="lesson-section bg-white rounded-2xl shadow p-5 md:p-7 mt-6">
+<article id="lesson2" class="lesson-section bg-white rounded-2xl shadow p-5 md:p-7 mt-6 hidden">
 <h2 class="text-2xl font-extrabold">Gone with the Scooter</h2><p class="text-sm text-slate-500 mt-1">Santoor · Grade 5 · Unit 1: Let's Have Fun · Lesson 2 · Complete Revision Notes</p>
 <h3>1. Summary</h3><p>Gopi finds a white hockey ball on dry leaves in the garden and takes it to the playground in the evening. While playing hockey with Manoj, Ramani, Deepak, and Jay, Jay hits the ball so hard that it lands in a passing scooter's basket and rides away, making everyone laugh.</p>
 <h4>हिन्दी सारांश</h4><p>गोपी को बगीचे में सूखे पत्तों पर एक सफ़ेद हॉकी बॉल मिलती है। शाम को वह मनोज, रमणी, दीपक और जय के साथ हॉकी खेलता है; जय के ज़ोरदार शॉट से बॉल पास से गुज़रते स्कूटर की टोकरी में चली जाती है और सब हँस पड़ते हैं।</p>
@@ -77,6 +78,7 @@
 <button id="sht-global-back" type="button" aria-label="Go back" class="fixed left-4 bottom-4 z-50 w-12 h-12 rounded-full bg-indigo-950 text-white text-3xl shadow-lg">‹</button>
 <script>
 (function(){const form=document.getElementById('studentForm');const login=document.getElementById('loginPanel');const notes=document.getElementById('notesArea');function show(){login.classList.add('hidden');notes.classList.remove('hidden');}
+const lessonTabs=document.querySelectorAll('.lesson-tab');lessonTabs.forEach(function(tab){tab.addEventListener('click',function(){const target=tab.dataset.lesson;document.getElementById('lesson1').classList.toggle('hidden',target!=='lesson1');document.getElementById('lesson2').classList.toggle('hidden',target!=='lesson2');lessonTabs.forEach(function(t){t.classList.toggle('bg-indigo-700',t===tab);t.classList.toggle('text-white',t===tab);t.classList.toggle('bg-slate-100',t!==tab);t.classList.toggle('text-indigo-900',t!==tab);});window.scrollTo({top:document.getElementById('lessonPicker').offsetTop-12,behavior:'smooth'});});});
 if(new URLSearchParams(location.search).get('inside')==='session')show();
 form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;document.getElementById('welcome').textContent='Welcome, '+document.getElementById('studentName').value+'! Your details are not stored.';show();window.scrollTo({top:0,behavior:'smooth'});});
 document.getElementById('sht-global-back').addEventListener('click',function(){if(history.length>1)history.back();else location.href='class10-maths-revision-notes.html';});

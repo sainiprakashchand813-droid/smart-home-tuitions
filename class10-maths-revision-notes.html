@@ -884,6 +884,10 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{
    window.location.href=new URL('class8-maths-revision-notes.html?inside=session&v=20261215b',window.location.href).href;
    return;
  }
+ if(classLevel==='8' && subject==='sanskrit'){
+   window.location.href=new URL('class8-sanskrit-revision-notes.html?inside=session&v=20261216a',window.location.href).href;
+   return;
+ }
  if(classLevel==='9' && subject==='math'){
    otherPanel.classList.remove('hidden');
    document.getElementById('otherSubjectTitle').textContent='Class 9 — Mathematics';

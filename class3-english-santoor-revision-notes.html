@@ -766,7 +766,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const items=[];
  lessons.forEach(function(item){
   const section=document.getElementById(item[0]); if(!section)return;
-  const details=document.createElement('details'); details.className='lesson-accordion'; details.id=item[0];
+  const details=document.createElement('details'); details.className='lesson-accordion'; details.id=item[0]; details.setAttribute('name','santoor-lessons');
   const summary=document.createElement('summary'); summary.textContent=item[1];
   const content=document.createElement('div'); content.className='lesson-accordion-content';
   Array.from(section.childNodes).forEach(function(node){content.appendChild(node)});

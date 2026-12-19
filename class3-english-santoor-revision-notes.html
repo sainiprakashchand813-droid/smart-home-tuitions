@@ -4,7 +4,16 @@
 <meta name="description" content="Class 3 Santoor English Unit 1 revision notes, Badal and Moti story, Hindi word meanings, grammar and solved book questions.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://sainiprakashchand813-droid.github.io/smart-home-tuitions/class3-english-santoor-revision-notes.html">
 <script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:system-ui,Arial,sans-serif}.lesson h3{font-size:1.15rem;font-weight:800;color:#312e81;margin:1.45rem 0 .65rem}.lesson h4{font-weight:750;margin:1rem 0 .45rem}.lesson p,.lesson li{line-height:1.8}.lesson table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.7rem 0}.lesson th,.lesson td{border:1px solid #cbd5e1;padding:.55rem;text-align:left;vertical-align:top}.lesson th{background:#eef2ff}.important{background:#fff7cc;border-left:4px solid #eab308;padding:12px;border-radius:10px;margin:12px 0}</style></head>
+<style>body{font-family:system-ui,Arial,sans-serif}.lesson h3{font-size:1.15rem;font-weight:800;color:#312e81;margin:1.45rem 0 .65rem}.lesson h4{font-weight:750;margin:1rem 0 .45rem}.lesson p,.lesson li{line-height:1.8}.lesson table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.7rem 0}.lesson th,.lesson td{border:1px solid #cbd5e1;padding:.55rem;text-align:left;vertical-align:top}.lesson th{background:#eef2ff}.important{background:#fff7cc;border-left:4px solid #eab308;padding:12px;border-radius:10px;margin:12px 0}</style>
+<style>
+.lesson details.lesson-accordion{border:1px solid #c7d2fe;border-radius:14px;margin:16px 0;background:#fff;overflow:hidden}
+.lesson details.lesson-accordion>summary{cursor:pointer;list-style:none;padding:16px 18px;background:#eef2ff;color:#312e81;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lesson details.lesson-accordion>summary::-webkit-details-marker{display:none}
+.lesson details.lesson-accordion>summary:after{content:'＋';font-size:1.25rem;flex:none}
+.lesson details.lesson-accordion[open]>summary:after{content:'−'}
+.lesson details.lesson-accordion>.lesson-accordion-content{padding:18px}
+</style>
+</head>
 <body class="bg-slate-50 text-slate-800">
 <header class="bg-indigo-950 text-white px-4 py-4"><div class="max-w-5xl mx-auto flex justify-between items-center gap-3"><a href="./" class="font-bold">🎓 Smart Home Tuitions</a><a href="class10-maths-revision-notes.html" class="text-sm underline">Chapter Revision Notes</a></div></header>
 <main class="max-w-5xl mx-auto px-4 py-7">
@@ -750,4 +759,21 @@
 
 </article></div></main>
 <footer class="text-center text-xs text-slate-500 py-7">© Smart Home Tuitions Jaipur · <a class="underline" href="study-material.html">Study Material</a></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const lessons=[['colours','Lesson 1: Colours'],['badal-moti','Lesson 2: Badal and Moti'],['best-friends','Lesson 3: Best Friends'],['out-in-garden','Lesson 4: Out in the Garden'],['talking-toys','Lesson 5: Talking Toys'],['paper-boats','Lesson 6: Paper Boats'],['big-laddoo','Lesson 7: The Big Laddoo'],['thank-god','Lesson 8: Thank God!'],['madhus-wish','Lesson 9: Madhu’s Wish'],['night','Lesson 10: Night'],['chanda-mama','Lesson 11: Chanda Mama Counts the Stars'],['chandrayaan','Lesson 12: Chandrayaan']];
+ const items=[];
+ lessons.forEach(function(item){
+  const section=document.getElementById(item[0]); if(!section)return;
+  const details=document.createElement('details'); details.className='lesson-accordion'; details.id=item[0];
+  const summary=document.createElement('summary'); summary.textContent=item[1];
+  const content=document.createElement('div'); content.className='lesson-accordion-content';
+  Array.from(section.childNodes).forEach(function(node){content.appendChild(node)});
+  section.replaceWith(details); details.appendChild(summary); details.appendChild(content); items.push(details);
+ });
+ items.forEach(function(current){current.addEventListener('toggle',function(){if(current.open){items.forEach(function(other){if(other!==current)other.open=false;});}});});
+ document.querySelectorAll('nav a[href^="#"]').forEach(function(link){link.addEventListener('click',function(){const target=document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));if(target&&target.tagName==='DETAILS'){items.forEach(function(other){other.open=false;});target.open=true;}});});
+});
+</script>
 </body></html>

@@ -762,18 +762,41 @@
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){
- const lessons=[['colours','Lesson 1: Colours'],['badal-moti','Lesson 2: Badal and Moti'],['best-friends','Lesson 3: Best Friends'],['out-in-garden','Lesson 4: Out in the Garden'],['talking-toys','Lesson 5: Talking Toys'],['paper-boats','Lesson 6: Paper Boats'],['big-laddoo','Lesson 7: The Big Laddoo'],['thank-god','Lesson 8: Thank God!'],['madhus-wish','Lesson 9: Madhu’s Wish'],['night','Lesson 10: Night'],['chanda-mama','Lesson 11: Chanda Mama Counts the Stars'],['chandrayaan','Lesson 12: Chandrayaan']];
+ const lessons=[
+  {ids:['overview','picture','colours','grammar','questions'],title:'Lesson 1: Colours'},
+  {ids:['badal-moti'],title:'Lesson 2: Badal and Moti'},
+  {ids:['best-friends'],title:'Lesson 3: Best Friends'},
+  {ids:['out-in-garden'],title:'Lesson 4: Out in the Garden'},
+  {ids:['talking-toys'],title:'Lesson 5: Talking Toys'},
+  {ids:['paper-boats'],title:'Lesson 6: Paper Boats'},
+  {ids:['big-laddoo'],title:'Lesson 7: The Big Laddoo'},
+  {ids:['thank-god'],title:'Lesson 8: Thank God!'},
+  {ids:['madhus-wish'],title:'Lesson 9: Madhu’s Wish'},
+  {ids:['night'],title:'Lesson 10: Night'},
+  {ids:['chanda-mama'],title:'Lesson 11: Chanda Mama Counts the Stars'},
+  {ids:['chandrayaan'],title:'Lesson 12: Chandrayaan'}
+ ];
  const items=[];
- lessons.forEach(function(item){
-  const section=document.getElementById(item[0]); if(!section)return;
-  const details=document.createElement('details'); details.className='lesson-accordion'; details.id=item[0]; details.setAttribute('name','santoor-lessons');
-  const summary=document.createElement('summary'); summary.textContent=item[1];
+ lessons.forEach(function(item,index){
+  const sections=item.ids.map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if(!sections.length)return;
+  const details=document.createElement('details'); details.className='lesson-accordion'; details.id='santoor-lesson-'+(index+1); details.setAttribute('name','santoor-lessons');
+  const summary=document.createElement('summary'); summary.textContent=item.title;
   const content=document.createElement('div'); content.className='lesson-accordion-content';
-  Array.from(section.childNodes).forEach(function(node){content.appendChild(node)});
-  section.replaceWith(details); details.appendChild(summary); details.appendChild(content); items.push(details);
+  sections[0].parentNode.insertBefore(details,sections[0]);
+  details.appendChild(summary); details.appendChild(content);
+  sections.forEach(function(section){
+   content.appendChild(section);
+   section.style.marginTop='0';
+  });
+  items.push(details);
  });
+ function openContainingLesson(target){
+  const details=target&&target.closest('details.lesson-accordion');
+  if(details){items.forEach(function(other){other.open=false});details.open=true;}
+ }
  items.forEach(function(current){current.addEventListener('toggle',function(){if(current.open){items.forEach(function(other){if(other!==current)other.open=false;});}});});
- document.querySelectorAll('nav a[href^="#"]').forEach(function(link){link.addEventListener('click',function(){const target=document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));if(target&&target.tagName==='DETAILS'){items.forEach(function(other){other.open=false;});target.open=true;}});});
+ document.querySelectorAll('nav a[href^="#"]').forEach(function(link){link.addEventListener('click',function(){const target=document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));openContainingLesson(target);});});
 });
 </script>
 </body></html>
